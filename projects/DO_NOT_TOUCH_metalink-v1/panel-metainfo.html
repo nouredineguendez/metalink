@@ -1,0 +1,1974 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="MetaLink - Panel Admin">
+    <title>Panel Admin - MetaLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .admin-header-menu {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 2rem;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(20px) saturate(1.8);
+            -webkit-backdrop-filter: blur(20px) saturate(1.8);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .admin-header-menu:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+        }
+        
+        .admin-logo-text {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.95);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        
+        .admin-sidebar-menu {
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+            align-items: center;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .admin-menu-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: transparent;
+            border: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: rgba(20, 25, 35, 0.9);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .admin-menu-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+            color: rgba(20, 25, 35, 1);
+        }
+        
+        .admin-menu-item.active {
+            background: rgba(255, 255, 255, 0.25);
+        }
+        
+        .admin-menu-item svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+        
+        .admin-menu-item:hover svg {
+            stroke-width: 2.5;
+        }
+        
+        .admin-profile-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding-left: 1rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .admin-profile-card:hover {
+            opacity: 0.9;
+        }
+        
+        .admin-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.25);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.95);
+            flex-shrink: 0;
+        }
+        
+        .admin-profile-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .admin-profile-name {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.95);
+            line-height: 1.2;
+        }
+        
+        .admin-profile-role {
+            font-size: 0.8125rem;
+            font-weight: 400;
+            color: rgba(20, 25, 35, 0.7);
+            line-height: 1.2;
+        }
+        
+        /* Dashboard Section */
+        .dashboard-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 120px 2rem 4rem;
+            min-height: 100vh;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-header-menu {
+                left: 15px;
+                right: 15px;
+                padding: 0.75rem 1rem;
+            }
+            
+            .admin-logo-text {
+                font-size: 0.8125rem;
+            }
+            
+            .admin-sidebar-menu {
+                gap: 0.375rem;
+            }
+            
+            .admin-menu-item {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .admin-menu-item svg {
+                width: 18px;
+                height: 18px;
+            }
+            
+            .admin-profile-card {
+                gap: 0.5rem;
+                padding-left: 0.75rem;
+            }
+            
+            .admin-profile-name {
+                font-size: 0.8125rem;
+            }
+            
+            .admin-profile-role {
+                font-size: 0.75rem;
+            }
+            
+            .admin-avatar {
+                width: 36px;
+                height: 36px;
+                font-size: 1rem;
+            }
+        }
+        
+        .dashboard-section {
+            display: none;
+        }
+        
+        .dashboard-section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Section Title */
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.95);
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 0.875rem;
+            margin-bottom: 2rem;
+        }
+        
+        /* Glass Card */
+        .glass-card {
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(205, 215, 228, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            background: rgba(205, 215, 228, 0.55);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .glass-card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+        }
+        
+        /* Table Glass */
+        .glass-table-container {
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(205, 215, 228, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+        
+        .glass-table-container.scrollable {
+            max-height: 500px;
+            overflow-y: auto;
+            overflow-x: auto;
+        }
+        
+        /* Scrollbar glassmorphism pour les tableaux */
+        .glass-table-container.scrollable::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .glass-table-container.scrollable::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .glass-table-container.scrollable::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-table-container.scrollable::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Pour Firefox */
+        .glass-table-container.scrollable {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+        }
+        
+        .glass-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .glass-table thead {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            background: transparent;
+        }
+        
+        .glass-table th {
+            padding: 0.875rem 1rem;
+            text-align: left;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            background: transparent;
+        }
+        
+        .glass-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(20, 25, 35, 0.9);
+            font-size: 0.875rem;
+        }
+        
+        .glass-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .glass-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* Badge */
+        .glass-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.3);
+            color: rgba(20, 25, 35, 0.8);
+        }
+        
+        /* Status dots */
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .status-dot.red {
+            background: #EF4444;
+            box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+        }
+        
+        .status-dot.yellow {
+            background: #F59E0B;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
+        }
+        
+        .status-dot.green {
+            background: #10B981;
+            box-shadow: 0 0 8px rgba(16, 185, 129, 0.5);
+        }
+        
+        /* Button Glass */
+        .glass-button {
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 999px;
+            padding: 0.625rem 1.25rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.95);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .glass-button:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: translateY(-1px);
+        }
+        
+        /* View All Icon */
+        .view-all-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(20, 25, 35, 0.8);
+            padding: 0;
+        }
+        
+        .view-all-icon:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.5);
+            transform: scale(1.05);
+            color: rgba(20, 25, 35, 0.95);
+        }
+        
+        .view-all-icon svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+        
+        /* Modal Styles */
+        .admin-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 2rem;
+        }
+        
+        .admin-modal-content {
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(205, 215, 228, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .admin-modal-content.admin-modal-large {
+            max-width: 900px;
+        }
+        
+        .admin-modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-modal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.95);
+            margin: 0;
+        }
+        
+        .admin-modal-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(20, 25, 35, 0.8);
+        }
+        
+        .admin-modal-close:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .admin-form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .admin-form-label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.8);
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            font-size: 0.9375rem;
+            color: rgba(20, 25, 35, 0.95);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .admin-form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-form-input:disabled {
+            background: rgba(255, 255, 255, 0.15);
+            color: rgba(20, 25, 35, 0.6);
+            cursor: not-allowed;
+        }
+        
+        .admin-form-input textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .admin-modal-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .admin-button-primary,
+        .admin-button-secondary,
+        .admin-button-danger {
+            padding: 0.75rem 1.5rem;
+            border-radius: 16px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .admin-button-primary {
+            background: rgba(20, 25, 35, 0.9);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .admin-button-primary:hover {
+            background: rgba(20, 25, 35, 1);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        
+        .admin-button-secondary {
+            background: rgba(255, 255, 255, 0.25);
+            color: rgba(20, 25, 35, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+        }
+        
+        .admin-button-secondary:hover {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .admin-button-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #DC2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+        
+        .admin-button-danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Scrollbar pour modal */
+        .admin-modal-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .admin-modal-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .admin-modal-content::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-modal-content::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-modal-content {
+                padding: 1.5rem;
+                max-width: 100%;
+                margin: 1rem;
+            }
+            
+            .admin-modal-actions {
+                flex-direction: column;
+            }
+            
+            .admin-button-primary,
+            .admin-button-secondary,
+            .admin-button-danger {
+                width: 100%;
+            }
+        }
+        
+        /* Form Glass */
+        .glass-form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .glass-form-label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.7);
+            margin-bottom: 0.5rem;
+        }
+        
+        .glass-form-input,
+        .glass-form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(255, 255, 255, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 16px;
+            font-size: 0.875rem;
+            color: rgba(20, 25, 35, 0.95);
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        
+        .glass-form-input:focus,
+        .glass-form-select:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .dashboard-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.95);
+            margin-bottom: 2.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.875rem;
+            margin-bottom: 3rem;
+        }
+        
+        /* Derniers clients card - prend 2 colonnes */
+        .last-clients-card {
+            grid-column: span 2;
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(205, 215, 228, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .last-clients-card:hover {
+            background: rgba(205, 215, 228, 0.55);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .last-clients-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.8);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .last-clients-title svg {
+            width: 16px;
+            height: 16px;
+            stroke: rgba(20, 25, 35, 0.8);
+            stroke-width: 2;
+        }
+        
+        .last-clients-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+        
+        /* Scrollbar glassmorphism */
+        .last-clients-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .last-clients-list::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .last-clients-list::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 3px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .last-clients-list::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Pour Firefox */
+        .last-clients-list {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(255, 255, 255, 0.25) transparent;
+        }
+        
+        .last-client-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .last-client-item:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .last-client-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+            flex: 1;
+        }
+        
+        .last-client-name {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.95);
+        }
+        
+        .last-client-details {
+            font-size: 0.75rem;
+            color: rgba(20, 25, 35, 0.6);
+        }
+        
+        .last-client-date {
+            font-size: 0.75rem;
+            color: rgba(20, 25, 35, 0.5);
+            white-space: nowrap;
+        }
+        
+        /* Stat Card Glass */
+        .stat-card {
+            backdrop-filter: blur(22px) saturate(1.6);
+            -webkit-backdrop-filter: blur(22px) saturate(1.6);
+            background: rgba(205, 215, 228, 0.45);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 32px;
+            padding: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            height: 220px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .stat-card:hover {
+            background: rgba(205, 215, 228, 0.55);
+            border-color: rgba(255, 255, 255, 0.8);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .stat-card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+        
+        .stat-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0.6;
+        }
+        
+        .stat-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: rgba(20, 25, 35, 0.8);
+            stroke-width: 1.5;
+        }
+        
+        .stat-value {
+            font-size: 32px;
+            font-weight: 600;
+            color: rgba(20, 25, 35, 0.95);
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 14px;
+            font-weight: 400;
+            color: rgba(20, 25, 35, 0.6);
+            line-height: 1.3;
+        }
+        
+        .stat-variation {
+            font-size: 13px;
+            font-weight: 500;
+            color: rgba(20, 25, 35, 0.5);
+            margin-top: 0.5rem;
+        }
+        
+        .stat-variation.positive {
+            color: rgba(34, 197, 94, 0.8);
+        }
+        
+        .stat-variation.negative {
+            color: rgba(239, 68, 68, 0.8);
+        }
+        
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .last-clients-card {
+                grid-column: span 3;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .last-clients-card {
+                grid-column: span 2;
+            }
+            
+            .dashboard-container {
+                padding: 120px 1.5rem 4rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stat-card {
+                height: 200px;
+            }
+            
+            .last-clients-card {
+                grid-column: span 1;
+                height: 200px;
+            }
+            
+            .dashboard-container {
+                padding: 100px 1rem 3rem;
+            }
+            
+            .dashboard-title {
+                font-size: 1.75rem;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-background"></div>
+    <div class="hero-gradient-overlay"></div>
+    
+    <div class="admin-header-menu">
+        <div class="admin-logo-text">METALINK ADMIN</div>
+        
+        <nav class="admin-sidebar-menu">
+            <a href="#dashboard" class="admin-menu-item active" data-page="dashboard" title="Dashboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </a>
+            <a href="#commerciaux" class="admin-menu-item" data-page="commerciaux" title="Commerciaux">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </a>
+            <a href="#clients" class="admin-menu-item" data-page="clients" title="Clients">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="12" cy="7" r="4"></circle>
+                </svg>
+            </a>
+            <a href="#contrats" class="admin-menu-item" data-page="contrats" title="Contrats & Commissions">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="16" y1="13" x2="8" y2="13"></line>
+                    <line x1="16" y1="17" x2="8" y2="17"></line>
+                </svg>
+            </a>
+            <a href="#parametres" class="admin-menu-item" data-page="parametres" title="Paramètres">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M12 1v6m0 6v6M5.64 5.64l4.24 4.24m4.24 4.24l4.24 4.24M1 12h6m6 0h6M5.64 18.36l4.24-4.24m4.24-4.24l4.24-4.24"></path>
+                </svg>
+            </a>
+        </nav>
+        
+        <div class="admin-profile-card">
+            <div class="admin-avatar">N</div>
+            <div class="admin-profile-info">
+                <div class="admin-profile-name">Administrateur</div>
+                <div class="admin-profile-role">Fondateur</div>
+            </div>
+            <button class="admin-menu-item" onclick="adminLogout(); return false;" title="Déconnexion" style="margin-left: 1rem; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                    <polyline points="16 17 21 12 16 7"></polyline>
+                    <line x1="21" y1="12" x2="9" y2="12"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+        <!-- Dashboard Section -->
+        <div class="dashboard-container">
+        <section id="dashboard" class="dashboard-section active">
+            <div class="stats-grid">
+                <!-- Chiffre d'affaires total -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminCaTotal">0 €</div>
+                        <div class="stat-label">Chiffre d'affaires total</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Clients actifs -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminClientsActifs">0</div>
+                        <div class="stat-label">Clients actifs</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Nouveaux clients (30 jours) -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M22 11l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminNouveauxClients">0</div>
+                        <div class="stat-label">Nouveaux clients (30j)</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Contrats en cours -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminContratsEnCours">0</div>
+                        <div class="stat-label">Contrats en cours</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Contrats validés -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="20 6 9 17 4 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminContratsValides">0</div>
+                        <div class="stat-label">Contrats validés</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Taux de conversion -->
+                <div class="stat-card">
+                    <div class="stat-card-header">
+                        <div class="stat-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="stat-value" id="adminTauxConversion">0%</div>
+                        <div class="stat-label">Taux de conversion</div>
+                        <div class="stat-variation">-</div>
+                    </div>
+                </div>
+                
+                <!-- Derniers clients -->
+                <div class="last-clients-card">
+                    <div class="last-clients-title" style="display: flex; justify-content: space-between; align-items: center;">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="12" cy="7" r="4"></circle>
+                            </svg>
+                            Derniers clients
+                        </div>
+                        <button class="view-all-icon" onclick="AdminFunctions.openAllClientsModal()" title="Voir tous les clients">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="last-clients-list">
+                        <div class="last-client-item">
+                            <div class="last-client-info">
+                                <div class="last-client-name">Boutique Aurora</div>
+                                <div class="last-client-details">Jean Dupont • Site vitrine</div>
+                            </div>
+                            <div class="last-client-date">Il y a 2h</div>
+                        </div>
+                        <div class="last-client-item">
+                            <div class="last-client-info">
+                                <div class="last-client-name">Atelier Nova</div>
+                                <div class="last-client-details">Marie Martin • E-commerce</div>
+                            </div>
+                            <div class="last-client-date">Il y a 5h</div>
+                        </div>
+                        <div class="last-client-item">
+                            <div class="last-client-info">
+                                <div class="last-client-name">Studio Orion</div>
+                                <div class="last-client-details">Pierre Durand • Refonte</div>
+                            </div>
+                            <div class="last-client-date">Il y a 1j</div>
+                        </div>
+                        <div class="last-client-item">
+                            <div class="last-client-info">
+                                <div class="last-client-name">Projet Horizon</div>
+                                <div class="last-client-details">Sophie Bernard • Site vitrine</div>
+                            </div>
+                            <div class="last-client-date">Il y a 2j</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Commerciaux -->
+        <section id="commerciaux" class="dashboard-section">
+            <div class="cards-grid" style="grid-template-columns: repeat(4, 1fr);">
+                <div class="glass-card">
+                    <div class="glass-card-title">Total commerciaux</div>
+                    <div id="adminTotalCommerciaux" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Commerciaux actifs</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Clients assignés</div>
+                    <div id="adminClientsAssignes" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Répartis sur tous les commerciaux</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Commissions dues</div>
+                    <div id="adminCommissionsDues" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0 €</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">À verser ce mois</div>
+                </div>
+                
+                <div class="glass-card" style="display: flex; align-items: center; justify-content: center; cursor: pointer;" onclick="openAddCommercialModal()">
+                    <div style="text-align: center;">
+                        <div style="width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); border: 2px solid rgba(255, 255, 255, 0.5); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.75rem; transition: all 0.3s ease;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 24px; height: 24px; stroke: rgba(20, 25, 35, 0.8);">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                        </div>
+                        <div style="font-size: 0.875rem; font-weight: 500; color: rgba(20, 25, 35, 0.8);">Ajouter un commercial</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="glass-table-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; padding-top: 0.5rem;">
+                    <div id="commerciauxSearchContainer" style="flex: 1; max-width: 400px; display: flex; align-items: center;"></div>
+                </div>
+                <table class="glass-table">
+                    <thead>
+                        <tr>
+                            <th style="cursor: pointer;" onclick="AdminFunctions.sortCommerciauxTable(0)">Nom ↕</th>
+                            <th style="cursor: pointer;" onclick="AdminFunctions.sortCommerciauxTable(1)">Email ↕</th>
+                            <th>Téléphone</th>
+                            <th style="cursor: pointer;" onclick="AdminFunctions.sortCommerciauxTable(3)">Clients ↕</th>
+                            <th style="cursor: pointer;" onclick="AdminFunctions.sortCommerciauxTable(4)">Contrats ↕</th>
+                            <th style="cursor: pointer;" onclick="AdminFunctions.sortCommerciauxTable(5)">Commissions ↕</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="commerciauxTableBody">
+                        <!-- Rempli dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Section Clients -->
+        <section id="clients" class="dashboard-section">
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+                <div class="glass-card">
+                    <div class="glass-card-title">Total clients</div>
+                    <div id="adminTotalClients" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Tous statuts confondus</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Prospects</div>
+                    <div id="adminProspects" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">En attente de signature</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Contrats signés</div>
+                    <div id="adminContratsSignes" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Projets en cours</div>
+                </div>
+            </div>
+            
+            <div class="glass-table-container scrollable" style="position: relative;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; padding-top: 0.5rem;">
+                    <div id="clientsSearchContainer" style="flex: 1; max-width: 400px; display: flex; align-items: center;"></div>
+                    <div style="display: flex; gap: 0.5rem; align-items: center;">
+                        <button class="admin-button-primary" onclick="AdminFunctions.openAddClientModal()" style="padding: 0.5rem 1rem; font-size: 0.875rem; white-space: nowrap;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; margin-right: 0.5rem; display: inline-block; vertical-align: middle;">
+                                <line x1="12" y1="5" x2="12" y2="19"></line>
+                                <line x1="5" y1="12" x2="19" y2="12"></line>
+                            </svg>
+                            Ajouter un client
+                        </button>
+                        <button class="view-all-icon" onclick="AdminFunctions.openAllClientsModal()" title="Voir tous les clients" style="flex-shrink: 0;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <table class="glass-table">
+                    <thead style="position: sticky; top: 0; background: transparent; z-index: 10;">
+                        <tr>
+                            <th>Client / Entreprise</th>
+                            <th>Contact</th>
+                            <th>Commercial</th>
+                            <th>Type projet</th>
+                            <th>Statut</th>
+                            <th>Date création</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                        <!-- Rempli dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Section Contrats -->
+        <section id="contrats" class="dashboard-section">
+            <div class="cards-grid" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 2rem;">
+                <div class="glass-card">
+                    <div class="glass-card-title">Contrats signés</div>
+                    <div id="adminContratsSignesSection" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Ce mois</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Commissions à verser</div>
+                    <div id="adminCommissionsAVerser" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0 €</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Total en attente</div>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title">Commissions payées</div>
+                    <div id="adminCommissionsPayees" style="font-size: 2.5rem; font-weight: 600; color: rgba(20, 25, 35, 0.95); margin-bottom: 0.5rem;">0 €</div>
+                    <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Ce mois</div>
+                </div>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem;">
+                <div class="glass-table-container" style="position: relative;">
+                    <div class="glass-card-title" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Contrats</span>
+                        <div style="display: flex; gap: 0.5rem; align-items: center;">
+                            <button class="admin-button-primary" onclick="AdminFunctions.openAddContratModal()" style="padding: 0.5rem 1rem; font-size: 0.875rem; white-space: nowrap;">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px; margin-right: 0.5rem; display: inline-block; vertical-align: middle;">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Ajouter un contrat
+                            </button>
+                            <button class="view-all-icon" onclick="AdminFunctions.openAllContratsModal()" title="Voir tous les contrats">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="8" y1="6" x2="21" y2="6"></line>
+                                    <line x1="8" y1="12" x2="21" y2="12"></line>
+                                    <line x1="8" y1="18" x2="21" y2="18"></line>
+                                    <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                    <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                    <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Client</th>
+                                <th>Commercial</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="contratsTableBody">
+                            <!-- Rempli dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="glass-table-container" style="position: relative;">
+                    <div class="glass-card-title" style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                        <span>Commissions</span>
+                        <button class="view-all-icon" onclick="AdminFunctions.openAllCommissionsModal()" title="Voir toutes les commissions">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="8" y1="6" x2="21" y2="6"></line>
+                                <line x1="8" y1="12" x2="21" y2="12"></line>
+                                <line x1="8" y1="18" x2="21" y2="18"></line>
+                                <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                                <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                                <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                            </svg>
+                        </button>
+                    </div>
+                    <table class="glass-table">
+                        <thead>
+                            <tr>
+                                <th>Commercial</th>
+                                <th>Contrat</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="commissionsTableBody">
+                            <!-- Rempli dynamiquement -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section Paramètres -->
+        <section id="parametres" class="dashboard-section">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.875rem;">
+                <div class="glass-card">
+                    <div class="glass-card-title" style="margin-bottom: 1.5rem;">Compte administrateur</div>
+                    
+                    <div class="glass-form-group">
+                        <label class="glass-form-label">Email</label>
+                        <input type="email" class="glass-form-input" value="admin@metalink.fr" readonly>
+                    </div>
+                    
+                    <div class="glass-form-group">
+                        <label class="glass-form-label">Nouveau mot de passe</label>
+                        <input type="password" class="glass-form-input" placeholder="Laisser vide pour ne pas changer">
+                    </div>
+                    
+                    <div class="glass-form-group">
+                        <label class="glass-form-label">Confirmer le mot de passe</label>
+                        <input type="password" class="glass-form-input" placeholder="Confirmer le nouveau mot de passe">
+                    </div>
+                    
+                    <button class="glass-button" style="width: 100%; justify-content: center; margin-top: 0.5rem;">
+                        Enregistrer les modifications
+                    </button>
+                </div>
+                
+                <div class="glass-card">
+                    <div class="glass-card-title" style="margin-bottom: 1.5rem;">Sécurité</div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 16px; margin-bottom: 1rem;">
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem; color: rgba(20, 25, 35, 0.95);">Double authentification (2FA)</div>
+                            <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Actuellement activée</div>
+                        </div>
+                        <span class="glass-badge">Activée</span>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: 1rem; background: rgba(255, 255, 255, 0.2); border-radius: 16px;">
+                        <div>
+                            <div style="font-weight: 600; margin-bottom: 0.25rem; color: rgba(20, 25, 35, 0.95);">Session active</div>
+                            <div style="font-size: 0.875rem; color: rgba(20, 25, 35, 0.6);">Connecté</div>
+                        </div>
+                        <button class="glass-button">Déconnexion</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Modal Ajouter/Modifier Commercial -->
+    <div id="addCommercialModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title" id="addCommercialModalTitle">Ajouter un commercial</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('addCommercialModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="addCommercialForm" onsubmit="AdminFunctions.saveCommercial(event)">
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Nom *</label>
+                    <input type="text" id="commercialNom" class="admin-form-input" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Prénom</label>
+                    <input type="text" id="commercialPrenom" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Email *</label>
+                    <input type="email" id="commercialEmail" class="admin-form-input" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Téléphone</label>
+                    <input type="tel" id="commercialTelephone" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Login</label>
+                    <input type="text" id="commercialLogin" class="admin-form-input" placeholder="Généré automatiquement si vide">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Mot de passe</label>
+                    <input type="password" id="commercialPassword" class="admin-form-input" placeholder="Laisser vide pour ne pas changer (création: 0000)">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Taux de commission (%)</label>
+                    <input type="number" id="commercialTaux" class="admin-form-input" value="15" min="0" max="100" step="0.1">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label" style="display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" id="commercialActif" checked style="width: auto;">
+                        <span>Actif</span>
+                    </label>
+                </div>
+                <div class="admin-modal-actions">
+                    <button type="button" class="admin-button-secondary" onclick="AdminFunctions.closeModal('addCommercialModal')">Annuler</button>
+                    <button type="submit" class="admin-button-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Ajouter/Modifier Client -->
+    <div id="addClientModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title" id="addClientModalTitle">Ajouter un client</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('addClientModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="addClientForm" onsubmit="AdminFunctions.saveNewClient(event)">
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Nom *</label>
+                    <input type="text" id="clientNom" class="admin-form-input" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Prénom</label>
+                    <input type="text" id="clientPrenom" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Entreprise</label>
+                    <input type="text" id="clientEntreprise" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Email *</label>
+                    <input type="email" id="clientEmail" class="admin-form-input" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Téléphone</label>
+                    <input type="tel" id="clientTelephone" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Type d'activité</label>
+                    <input type="text" id="clientTypeActivite" class="admin-form-input" placeholder="Secteur d'activité">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Type de projet *</label>
+                    <select id="clientTypeProjet" class="admin-form-input" required>
+                        <option value="">Sélectionner</option>
+                        <option value="creation">Création de site</option>
+                        <option value="refonte">Refonte</option>
+                        <option value="entretien">Entretien</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Commercial</label>
+                    <select id="clientCommercialId" class="admin-form-input">
+                        <option value="">Aucun</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Statut *</label>
+                    <select id="clientStatut" class="admin-form-input" required>
+                        <option value="prospect">Prospect</option>
+                        <option value="en_cours">En cours</option>
+                        <option value="signe">Signé</option>
+                        <option value="perdu">Perdu</option>
+                    </select>
+                </div>
+                <div class="admin-form-group" style="grid-column: 1 / -1;">
+                    <label class="admin-form-label">Notes internes</label>
+                    <textarea id="clientNotes" class="admin-form-input" rows="4" placeholder="Notes sur le client..."></textarea>
+                </div>
+                <div class="admin-modal-actions">
+                    <button type="button" class="admin-button-secondary" onclick="AdminFunctions.closeModal('addClientModal')">Annuler</button>
+                    <button type="submit" class="admin-button-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Ajouter/Modifier Contrat -->
+    <div id="addContratModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title" id="addContratModalTitle">Ajouter un contrat</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('addContratModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="addContratForm" onsubmit="AdminFunctions.saveContrat(event)">
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Client *</label>
+                    <select id="contratClientId" class="admin-form-input" required>
+                        <option value="">Sélectionner un client</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Commercial *</label>
+                    <select id="contratCommercialId" class="admin-form-input" required>
+                        <option value="">Sélectionner un commercial</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Montant total (€) *</label>
+                    <input type="number" id="contratMontant" class="admin-form-input" min="0" step="0.01" required>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Statut *</label>
+                    <select id="contratStatut" class="admin-form-input" required>
+                        <option value="brouillon">Brouillon</option>
+                        <option value="envoye">Envoyé</option>
+                        <option value="signe">Signé</option>
+                        <option value="annule">Annulé</option>
+                    </select>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Date d'envoi</label>
+                    <input type="date" id="contratDateEnvoi" class="admin-form-input">
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Date de signature</label>
+                    <input type="date" id="contratDateSignature" class="admin-form-input">
+                </div>
+                <div class="admin-form-group" style="grid-column: 1 / -1;">
+                    <label class="admin-form-label">Description</label>
+                    <textarea id="contratDescription" class="admin-form-input" rows="4" placeholder="Description du contrat..."></textarea>
+                </div>
+                <div class="admin-modal-actions">
+                    <button type="button" class="admin-button-secondary" onclick="AdminFunctions.closeModal('addContratModal')">Annuler</button>
+                    <button type="submit" class="admin-button-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Fiche Client -->
+    <div id="clientModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title">Fiche client</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('clientModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form id="clientForm" onsubmit="AdminFunctions.saveClient(event)">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Nom *</label>
+                        <input type="text" id="clientNom" class="admin-form-input" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Prénom</label>
+                        <input type="text" id="clientPrenom" class="admin-form-input">
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Email *</label>
+                        <input type="email" id="clientEmail" class="admin-form-input" required>
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Téléphone</label>
+                        <input type="tel" id="clientTelephone" class="admin-form-input">
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Entreprise</label>
+                        <input type="text" id="clientEntreprise" class="admin-form-input">
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Type d'activité</label>
+                        <input type="text" id="clientActivite" class="admin-form-input">
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Type de projet</label>
+                        <select id="clientProjet" class="admin-form-input">
+                            <option value="">Sélectionner</option>
+                            <option value="Création de site">Création de site</option>
+                            <option value="Refonte">Refonte</option>
+                            <option value="Entretien">Entretien</option>
+                            <option value="E-commerce">E-commerce</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Statut</label>
+                        <select id="clientStatut" class="admin-form-input">
+                            <option value="prospect">Prospect</option>
+                            <option value="en_cours">En cours</option>
+                            <option value="signe">Signé</option>
+                            <option value="perdu">Perdu</option>
+                        </select>
+                    </div>
+                    <div class="admin-form-group">
+                        <label class="admin-form-label">Commercial assigné</label>
+                        <select id="clientCommercial" class="admin-form-input">
+                            <option value="">Aucun</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="admin-form-group">
+                    <label class="admin-form-label">Notes internes</label>
+                    <textarea id="clientNotes" class="admin-form-input" rows="4"></textarea>
+                </div>
+                
+                <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid rgba(255, 255, 255, 0.2);">
+                    <h3 style="font-size: 1rem; font-weight: 600; margin-bottom: 1rem; color: rgba(20, 25, 35, 0.95);">Contrats associés</h3>
+                    <div id="clientContratsList"></div>
+                </div>
+                
+                <div class="admin-modal-actions">
+                    <button type="button" class="admin-button-secondary" onclick="AdminFunctions.enableClientEdit()">Modifier</button>
+                    <button type="button" class="admin-button-danger" id="deleteClientBtn" onclick="AdminFunctions.deleteClient(document.getElementById('clientForm').dataset.clientId)">Supprimer</button>
+                    <button type="submit" class="admin-button-primary" id="saveClientBtn" style="display: none;">Enregistrer</button>
+                    <button type="button" class="admin-button-secondary" onclick="AdminFunctions.closeModal('clientModal')">Fermer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Tous les Clients -->
+    <div id="allClientsModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title">Tous les clients</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('allClientsModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div style="max-height: 70vh; overflow-y: auto;">
+                <table class="glass-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Client / Entreprise</th>
+                            <th>Contact</th>
+                            <th>Commercial</th>
+                            <th>Type projet</th>
+                            <th>Statut</th>
+                            <th>Date création</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allClientsTableBody">
+                        <!-- Rempli dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Tous les Contrats -->
+    <div id="allContratsModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title">Tous les contrats</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('allContratsModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div style="max-height: 70vh; overflow-y: auto;">
+                <table class="glass-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Commercial</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Date signature</th>
+                            <th>Date envoi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allContratsTableBody">
+                        <!-- Rempli dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Toutes les Commissions -->
+    <div id="allCommissionsModal" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-content admin-modal-large" onclick="event.stopPropagation()">
+            <div class="admin-modal-header">
+                <h2 class="admin-modal-title">Toutes les commissions</h2>
+                <button class="admin-modal-close" onclick="AdminFunctions.closeModal('allCommissionsModal')">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div style="max-height: 70vh; overflow-y: auto;">
+                <table class="glass-table" style="width: 100%;">
+                    <thead>
+                        <tr>
+                            <th>Commercial</th>
+                            <th>Contrat</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Date création</th>
+                            <th>Date paiement</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="allCommissionsTableBody">
+                        <!-- Rempli dynamiquement -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-data-service.js"></script>
+    <script src="js/admin-utils.js"></script>
+    <script src="js/admin-enhancements.js"></script>
+    <script src="js/admin-functions.js"></script>
+    <script>
+        // Navigation améliorée entre les sections
+        function navigateToSection(page) {
+            // Mettre à jour l'état actif du menu
+            document.querySelectorAll('.admin-menu-item').forEach(i => i.classList.remove('active'));
+            const activeItem = document.querySelector(`[data-page="${page}"]`);
+            if (activeItem) activeItem.classList.add('active');
+            
+            // Cacher toutes les sections
+            document.querySelectorAll('.dashboard-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Afficher la section correspondante
+            const targetSection = document.getElementById(page);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Charger les données de la section immédiatement
+                if (page === 'dashboard') {
+                    AdminFunctions.loadDashboard();
+                } else if (page === 'commerciaux') {
+                    AdminFunctions.loadCommerciauxPage();
+                } else if (page === 'clients') {
+                    AdminFunctions.loadClientsPage();
+                } else if (page === 'contrats') {
+                    AdminFunctions.loadContratsPage();
+                }
+            }
+        }
+        
+        // Navigation avec clic
+        document.querySelectorAll('.admin-menu-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                const page = this.getAttribute('data-page');
+                navigateToSection(page);
+                
+                // Mettre à jour l'URL sans recharger
+                history.pushState({ page }, '', `#${page}`);
+            });
+        });
+        
+        // Navigation avec historique du navigateur
+        window.addEventListener('popstate', function(e) {
+            const page = window.location.hash.replace('#', '') || 'dashboard';
+            navigateToSection(page);
+        });
+        
+        // Navigation au chargement
+        const initialPage = window.location.hash.replace('#', '') || 'dashboard';
+        navigateToSection(initialPage);
+        
+        // Charger les commerciaux dans le select du formulaire client
+        function loadCommerciauxInSelect() {
+            const select = document.getElementById('clientCommercial');
+            if (select) {
+                const commerciaux = AdminDataService.getAllCommerciaux();
+                select.innerHTML = '<option value="">Aucun</option>' + commerciaux.map(c => 
+                    `<option value="${c.id}">${c.prenom ? c.prenom + ' ' : ''}${c.nom}</option>`
+                ).join('');
+            }
+        }
+        
+        // Fonction de déconnexion admin - améliorée sans confirmation
+        function adminLogout() {
+            try {
+                // Utiliser AdminAuth pour un nettoyage complet
+                if (typeof AdminAuth !== 'undefined' && AdminAuth.logout) {
+                    AdminAuth.logout();
+                }
+                
+                // Nettoyage manuel complet de toutes les clés de session
+                const keysToRemove = [
+                    'metalink_admin_session',
+                    'admin_authenticated',
+                    'admin_2fa_validated',
+                    'metalink_2fa_code',
+                    'role',
+                    'userId',
+                    'username'
+                ];
+                
+                keysToRemove.forEach(key => {
+                    try {
+                        localStorage.removeItem(key);
+                    } catch (e) {
+                        // Ignorer les erreurs de suppression
+                    }
+                });
+                
+                // Nettoyage supplémentaire des clés contenant "admin" ou "2fa"
+                try {
+                    Object.keys(localStorage).forEach(key => {
+                        if (key.toLowerCase().includes('admin') || 
+                            key.toLowerCase().includes('metalink_admin') || 
+                            key.toLowerCase().includes('2fa')) {
+                            localStorage.removeItem(key);
+                        }
+                    });
+                } catch (e) {
+                    // Ignorer les erreurs
+                }
+                
+                // Redirection vers la page de login classique (comme l'espace commercial)
+                // Utiliser requestAnimationFrame pour s'assurer que le nettoyage est terminé
+                requestAnimationFrame(() => {
+                    window.location.replace('pro-login.html');
+                });
+            } catch (error) {
+                // En cas d'erreur, forcer la redirection quand même
+                window.location.replace('pro-login.html');
+            }
+            return false; // Empêcher tout comportement par défaut
+        }
+        
+        // Protection de route - vérifier l'authentification au chargement
+        (function checkAdminAuth() {
+            // Vérifier si AdminAuth est disponible
+            if (typeof AdminAuth !== 'undefined') {
+                if (!AdminAuth.isAuthenticated()) {
+                    window.location.replace('pro-login.html');
+                    return;
+                }
+            } else {
+                // Fallback : vérifier les clés de session directement
+                const session = localStorage.getItem('metalink_admin_session');
+                const role = localStorage.getItem('role');
+                
+                if (!session && role !== 'ADMIN') {
+                    window.location.replace('pro-login.html');
+                    return;
+                }
+            }
+        })();
+        
+        // Initialiser au chargement
+        function initializeAdmin() {
+            // Initialiser les améliorations
+            AdminEnhancements.init();
+            
+            // Charger les commerciaux dans le select
+            loadCommerciauxInSelect();
+            
+            // Charger le dashboard par défaut
+            if (document.getElementById('dashboard') && document.getElementById('dashboard').classList.contains('active')) {
+                AdminFunctions.loadDashboard();
+            }
+            
+            // Afficher un message d'accueil
+            setTimeout(() => {
+                if (!localStorage.getItem('admin-welcome-shown')) {
+                    AdminUtils.showNotification('💡 Astuce : Utilisez Ctrl+K pour rechercher rapidement, ou 1-5 pour naviguer', 'info', 5000);
+                    localStorage.setItem('admin-welcome-shown', 'true');
+                }
+            }, 1000);
+        }
+        
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initializeAdmin);
+        } else {
+            initializeAdmin();
+        }
+    </script>
+</body>
+</html>

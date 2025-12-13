@@ -1,0 +1,21 @@
+{
+  "name": "metalink-v1",
+  "version": "1.0.0",
+  "description": "MetaLink v1 - Version de référence (HTML/CSS/JS vanilla)",
+  "type": "module",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve ."
+  },
+  "keywords": [
+    "metalink",
+    "v1",
+    "reference"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}
+

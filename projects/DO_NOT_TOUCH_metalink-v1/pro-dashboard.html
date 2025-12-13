@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="METALINK - Espace Pro - Dashboard">
+    <title>Dashboard Pro - METALINK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        .dashboard-container {
+            min-height: 100vh;
+            position: relative;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        
+        .dashboard-header {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 1.5rem 2rem;
+            background: transparent;
+        }
+        
+        .dashboard-header .header-menu-long {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            position: relative;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: flex-start;
+            gap: 0;
+            position: relative;
+        }
+        
+        .pro-badge {
+            position: absolute;
+            top: -6px;
+            left: calc(100% + 1px);
+            background: transparent;
+            color: var(--text-primary);
+            font-size: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0;
+            border-radius: 0;
+            box-shadow: none;
+            line-height: 1;
+        }
+        
+        .dashboard-header .header-icons-group {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .dashboard-content {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 2rem;
+            min-height: calc(100vh - 100px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 20px;
+            width: 100%;
+            height: 70vh;
+            max-height: 75vh;
+        }
+        
+        .glass-card {
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 32px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: var(--transition);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .glass-card:hover {
+            background: var(--glass-bg-hover);
+            border-color: var(--glass-border-hover);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .card-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        /* Carte Profil */
+        .card-profile {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        
+        .profile-photo {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(127, 140, 159, 0.3), rgba(108, 122, 143, 0.3));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.875rem;
+            color: var(--text-primary);
+            flex-shrink: 0;
+        }
+        
+        .profile-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .profile-name {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .profile-role {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+            margin-bottom: 0.75rem;
+        }
+        
+        .profile-details {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .profile-detail-item {
+            font-size: 0.8125rem;
+            color: var(--text-secondary);
+        }
+        
+        .profile-edit-icon {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(127, 140, 159, 0.2);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .profile-edit-icon:hover {
+            background: rgba(127, 140, 159, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .profile-edit-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-primary);
+            opacity: 0.7;
+        }
+        
+        .profile-edit-icon:hover svg {
+            opacity: 1;
+        }
+        
+        .card-status {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            padding: 24px;
+        }
+        
+        .card-status-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .status-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .status-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(180, 195, 210, 0.2);
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        
+        .status-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .status-value.valid {
+            color: #34C759;
+        }
+        
+        .status-value.pending {
+            color: #FF9500;
+        }
+        
+        .status-value.invalid {
+            color: #FF3B30;
+        }
+        
+        /* Carte Statistiques */
+        .card-stats {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .stats-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(180, 195, 210, 0.2);
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        
+        .stat-label {
+            font-size: 0.8125rem;
+            color: var(--text-muted);
+        }
+        
+        .stat-value {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .stat-mini-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-left: 0.25rem;
+        }
+        
+        .stat-gauge {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(180, 195, 210, 0.2);
+        }
+        
+        .gauge-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        
+        .gauge-bar {
+            height: 6px;
+            background: rgba(180, 195, 210, 0.3);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        
+        .gauge-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-dark), var(--accent-darker));
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .gauge-text {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+            text-align: right;
+        }
+        
+        /* Carte Fiches Clients - Design minimaliste */
+        .card-clients {
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            position: relative;
+        }
+        
+        .card-clients .card-title {
+            margin-bottom: 1rem;
+        }
+        
+        .clients-last-list {
+            display: flex;
+            flex-direction: row;
+            gap: 0.75rem;
+            flex: 1;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .client-item-card {
+            flex: 1;
+            min-width: 0;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(180, 195, 210, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            min-height: 80px;
+        }
+        
+        .client-item-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(180, 195, 210, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .client-item-name {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .client-item-company {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .client-item-status {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+        
+        .clients-list-icon {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(127, 140, 159, 0.2);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .clients-list-icon:hover {
+            background: rgba(127, 140, 159, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .clients-list-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-primary);
+            opacity: 0.7;
+        }
+        
+        .clients-list-icon:hover svg {
+            opacity: 1;
+        }
+        
+        .clients-empty {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex: 1;
+        }
+        
+        
+        /* Carte RDV */
+        .card-rdv {
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            position: relative;
+        }
+        
+        .rdv-last-list {
+            display: flex;
+            flex-direction: row;
+            gap: 0.75rem;
+            flex: 1;
+            align-items: center;
+            justify-content: flex-start;
+            margin-bottom: 0.5rem;
+        }
+        
+        .rdv-item-card {
+            flex: 1;
+            min-width: 0;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 12px;
+            border: 1px solid rgba(180, 195, 210, 0.2);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            min-height: 80px;
+        }
+        
+        .rdv-item-card:hover {
+            background: rgba(255, 255, 255, 0.4);
+            border-color: rgba(180, 195, 210, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .rdv-item-client {
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .rdv-item-date {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .rdv-item-type {
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+        }
+        
+        .rdv-list-icon {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            background: rgba(127, 140, 159, 0.2);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .rdv-list-icon:hover {
+            background: rgba(127, 140, 159, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .rdv-list-icon svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--text-primary);
+            opacity: 0.7;
+        }
+        
+        .rdv-list-icon:hover svg {
+            opacity: 1;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(127, 140, 159, 0.3);
+        }
+        
+        .btn-link {
+            padding: 0.5rem;
+            background: transparent;
+            border: none;
+            font-size: 0.75rem;
+            color: var(--accent-dark);
+            cursor: pointer;
+            text-decoration: underline;
+            width: 100%;
+        }
+        
+        .btn-link:hover {
+            color: var(--accent-darker);
+        }
+        
+        /* Carte Actions Rapides */
+        .card-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 24px;
+        }
+        
+        .actions-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.875rem;
+            flex: 1;
+            justify-content: center;
+        }
+        
+        .action-btn {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.4);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 12px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: center;
+            width: 100%;
+        }
+        
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(180, 195, 210, 0.5);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Modal Profil */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+        
+        .modal-overlay.active {
+            display: flex;
+        }
+        
+        .modal {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: var(--glass-shadow);
+            width: 100%;
+            max-width: 380px;
+            padding: 1.5rem;
+            position: relative;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+        
+        #clientModal .modal,
+        #rdvModal .modal {
+            max-width: 600px;
+        }
+        
+        #clientsListModal .modal {
+            max-width: 900px;
+            width: 80%;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .modal-clients-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            /* Scrollbar invisible style Apple */
+            scrollbar-width: none; /* Firefox */
+            -ms-overflow-style: none; /* IE and Edge */
+        }
+        
+        .modal-clients-content::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .modal-client-item {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 12px;
+            border: 1px solid rgba(180, 195, 210, 0.25);
+            transition: var(--transition);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-client-item:hover {
+            background: rgba(255, 255, 255, 0.5);
+            border-color: rgba(180, 195, 210, 0.35);
+            transform: translateX(4px);
+        }
+        
+        .modal-client-info {
+            flex: 1;
+        }
+        
+        .modal-client-name {
+            font-size: 0.9375rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .modal-client-company {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        
+        .modal-client-status-badge {
+            padding: 0.375rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.65rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        
+        .status-en-cours {
+            background: rgba(127, 140, 159, 0.2);
+            color: rgba(50, 55, 65, 0.8);
+        }
+        
+        .status-valide {
+            background: rgba(76, 175, 80, 0.2);
+            color: rgba(46, 125, 50, 0.9);
+        }
+        
+        .status-en-attente {
+            background: rgba(255, 152, 0, 0.2);
+            color: rgba(191, 87, 0, 0.9);
+        }
+        
+        .status-non-valide {
+            background: rgba(244, 67, 54, 0.2);
+            color: rgba(183, 28, 28, 0.9);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(180, 195, 210, 0.3);
+        }
+        
+        .modal-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .modal-close {
+            width: 28px;
+            height: 28px;
+            border: none;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+        
+        .modal-close:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+        
+        .modal-close svg {
+            width: 16px;
+            height: 16px;
+        }
+        
+        .panel-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .panel-form.two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.375rem;
+        }
+        
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+        
+        .form-group label {
+            font-size: 0.6875rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            padding: 0.625rem 0.875rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(127, 140, 159, 0.6);
+            box-shadow: 0 0 0 3px rgba(127, 140, 159, 0.1);
+        }
+        
+        .form-group select {
+            padding: 0.625rem 0.875rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        
+        .form-group textarea {
+            padding: 0.625rem 0.875rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 10px;
+            font-size: 0.875rem;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            transition: var(--transition);
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        .panel-actions {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+        }
+        
+        .panel-actions button {
+            flex: 1;
+            padding: 0.75rem;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .btn-save {
+            background: var(--text-primary);
+            color: white;
+            border: none;
+        }
+        
+        .btn-save:hover {
+            background: var(--accent-dark);
+        }
+        
+        .btn-cancel {
+            background: rgba(127, 140, 159, 0.2);
+            color: var(--text-primary);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+        }
+        
+        .btn-cancel:hover {
+            background: rgba(127, 140, 159, 0.3);
+        }
+        
+        .btn-modify {
+            background: rgba(127, 140, 159, 0.2);
+            color: var(--text-primary);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+        }
+        
+        .btn-modify:hover {
+            background: rgba(127, 140, 159, 0.3);
+        }
+        
+        .btn-delete {
+            background: rgba(244, 67, 54, 0.15);
+            color: rgba(183, 28, 28, 0.9);
+            border: 1px solid rgba(244, 67, 54, 0.3);
+        }
+        
+        .btn-delete:hover {
+            background: rgba(244, 67, 54, 0.25);
+            border-color: rgba(244, 67, 54, 0.4);
+        }
+        
+        .form-group input:disabled,
+        .form-group select:disabled,
+        .form-group textarea:disabled {
+            background: rgba(255, 255, 255, 0.3);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(2, 1fr);
+                grid-template-rows: repeat(3, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto;
+                height: auto;
+            }
+            
+            .dashboard-content {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-background"></div>
+    <div class="hero-gradient-overlay"></div>
+    
+    <div class="dashboard-container">
+        <!-- Header Pro -->
+        <header class="dashboard-header">
+            <div class="header-menu-long glass-surface">
+                <div class="logo-container">
+                    <a href="pro-dashboard.html" class="logo-link" id="logoHome">
+                        <span class="logo-text">METALINK</span>
+                    </a>
+                    <span class="pro-badge">Pro</span>
+                </div>
+                <div class="header-icons-group">
+                    <a href="index.html" class="header-icon-link" aria-label="Retour au site">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                        </svg>
+                    </a>
+                    <button class="header-icon-link" onclick="logout(); return false;" aria-label="Déconnexion" style="background: none; border: none; cursor: pointer; padding: 0; transition: opacity 0.2s ease;" onmouseover="this.style.opacity='0.7'" onmouseout="this.style.opacity='1'">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+                            <polyline points="16 17 21 12 16 7"></polyline>
+                            <line x1="21" y1="12" x2="9" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Contenu Dashboard -->
+        <div class="dashboard-content">
+            <div class="dashboard-grid">
+                <!-- Ligne 1 - Colonne 1: Carte Profil -->
+                <div class="glass-card card-profile">
+                    <div class="profile-photo" id="profilePhoto">N</div>
+                    <div class="profile-info">
+                        <div class="profile-name" id="profileName">Commercial</div>
+                        <div class="profile-role" id="profileRole">Commercial MetaLink</div>
+                        <div class="profile-details">
+                            <div class="profile-detail-item">
+                                <strong>Numéro vendeur:</strong> <span id="profileVendeur">#001</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <strong>Email:</strong> <span id="profileEmail">nouredine@metalink.website</span>
+                            </div>
+                            <div class="profile-detail-item">
+                                <strong>Téléphone:</strong> <span id="profilePhone">+33 6 12 34 56 78</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-edit-icon" onclick="openProfileModal(); return false;" aria-label="Modifier mon profil">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Ligne 1 - Colonne 2: Carte Statut Contrats -->
+                <div class="glass-card card-status">
+                    <div class="card-title">Statut des contrats</div>
+                    <div class="card-status-content">
+                        <div class="status-stats" id="statusStats">
+                            <!-- Rempli dynamiquement -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Ligne 1 - Colonne 3: Carte Statistiques -->
+                <div class="glass-card card-stats">
+                    <div class="card-title">Résultat</div>
+                    <div class="stats-list">
+                        <div class="stat-item">
+                            <span class="stat-label">Contrats signés</span>
+                            <span class="stat-value" id="statContrats">0<span class="stat-mini-label">total</span></span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Clients actifs</span>
+                            <span class="stat-value" id="statClients">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total signé</span>
+                            <span class="stat-value" id="statTotal">0 €</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">En attente</span>
+                            <span class="stat-value" id="statAttente">0 €</span>
+                        </div>
+                    </div>
+                    <div class="stat-gauge">
+                        <div class="gauge-label">Progression paiements</div>
+                        <div class="gauge-bar">
+                            <div class="gauge-fill" id="gaugeFill" style="width: 75%;"></div>
+                        </div>
+                        <div class="gauge-text" id="gaugeText">75% payé</div>
+                    </div>
+                </div>
+                
+                <!-- Ligne 2 - Colonne 1: Carte Fiches Clients -->
+                <div class="glass-card card-clients">
+                    <div class="card-title">FICHES CLIENTS</div>
+                    <div class="clients-last-list" id="clientsLastList">
+                        <!-- Les 3 derniers clients seront affichés ici -->
+                    </div>
+                    <div class="clients-list-icon" onclick="openClientsListModal(); return false;" aria-label="Voir la liste des clients">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Ligne 2 - Colonne 2: Carte RDV -->
+                <div class="glass-card card-rdv">
+                    <div class="card-title">RENDEZ-VOUS</div>
+                    <div class="rdv-last-list" id="rdvLastList">
+                        <!-- Les 3 derniers RDV seront affichés ici -->
+                    </div>
+                    <div class="rdv-list-icon" onclick="openRdvListModal(); return false;" aria-label="Voir la liste des rendez-vous">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="8" y1="6" x2="21" y2="6"></line>
+                            <line x1="8" y1="12" x2="21" y2="12"></line>
+                            <line x1="8" y1="18" x2="21" y2="18"></line>
+                            <line x1="3" y1="6" x2="3.01" y2="6"></line>
+                            <line x1="3" y1="12" x2="3.01" y2="12"></line>
+                            <line x1="3" y1="18" x2="3.01" y2="18"></line>
+                        </svg>
+                    </div>
+                </div>
+                
+                <!-- Ligne 2 - Colonne 3: Carte Actions Rapides -->
+                <div class="glass-card card-actions">
+                    <div class="card-title">Actions rapides</div>
+                    <div class="actions-list">
+                        <button class="action-btn" onclick="openClientModal(); return false;">Ajouter un client</button>
+                        <button class="action-btn" onclick="openRdvModal(); return false;">Créer un RDV</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Profil -->
+    <div class="modal-overlay" id="profileModal" onclick="closeProfileModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Modifier mon profil</h2>
+                <button class="modal-close" onclick="closeProfileModal()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form class="panel-form" id="profileForm" onsubmit="saveProfile(event)">
+                <div class="form-group">
+                    <label for="editName">Nom et Prénom</label>
+                    <input type="text" id="editName" name="editName" required>
+                </div>
+                <div class="form-group">
+                    <label for="editEmail">Email</label>
+                    <input type="email" id="editEmail" name="editEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="editPhone">Téléphone</label>
+                    <input type="tel" id="editPhone" name="editPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="editVendeur">Numéro vendeur</label>
+                    <input type="text" id="editVendeur" name="editVendeur" required>
+                </div>
+                <div class="form-group">
+                    <label for="editRole">Poste</label>
+                    <input type="text" id="editRole" name="editRole" required>
+                </div>
+                <div class="panel-actions">
+                    <button type="submit" class="btn-save">Enregistrer</button>
+                    <button type="button" class="btn-cancel" onclick="closeProfileModal()">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Client -->
+    <div class="modal-overlay" id="clientModal" onclick="closeClientModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="clientModalTitle">Créer une fiche client</h2>
+                <button class="modal-close" onclick="closeClientModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form class="panel-form two-columns" id="clientForm" onsubmit="saveClient(event)">
+                <div class="form-group">
+                    <label for="clientNom">Nom du client / entreprise *</label>
+                    <input type="text" id="clientNom" name="clientNom" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientContact">Nom du contact *</label>
+                    <input type="text" id="clientContact" name="clientContact" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientEmail">Email *</label>
+                    <input type="email" id="clientEmail" name="clientEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="clientTelephone">Téléphone</label>
+                    <input type="tel" id="clientTelephone" name="clientTelephone">
+                </div>
+                <div class="form-group">
+                    <label for="clientSecteur">Secteur / activité</label>
+                    <input type="text" id="clientSecteur" name="clientSecteur">
+                </div>
+                <div class="form-group">
+                    <label for="clientType">Type de projet *</label>
+                    <select id="clientType" name="clientType" required>
+                        <option value="">Sélectionner un type</option>
+                        <option value="creation">Création de site</option>
+                        <option value="refonte">Refonte</option>
+                        <option value="entretien">Entretien</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="clientNotes">Notes</label>
+                    <textarea id="clientNotes" name="clientNotes"></textarea>
+                </div>
+                <div class="panel-actions full-width">
+                    <button type="button" class="btn-modify" id="btnModifyClient" onclick="enableClientEdit(); return false;" style="display: none;">Modifier</button>
+                    <button type="submit" class="btn-save" id="btnSaveClient" style="display: none;">Enregistrer</button>
+                    <button type="button" class="btn-delete" id="btnDeleteClient" onclick="deleteClient(); return false;" style="display: none;">Supprimer</button>
+                    <button type="button" class="btn-cancel" onclick="closeClientModal()">Fermer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    
+    <!-- Modal RDV -->
+    <div class="modal-overlay" id="rdvModal" onclick="closeRdvModal(event)">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title" id="rdvModalTitle">Créer un rendez-vous</h2>
+                <button class="modal-close" onclick="closeRdvModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <form class="panel-form two-columns" id="rdvForm" onsubmit="saveRdv(event)">
+                <div class="form-group">
+                    <label for="rdvClient">Client *</label>
+                    <input type="text" id="rdvClient" name="rdvClient" list="rdvClientsList" required>
+                    <datalist id="rdvClientsList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label for="rdvDate">Date *</label>
+                    <input type="date" id="rdvDate" name="rdvDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="rdvTime">Heure *</label>
+                    <input type="time" id="rdvTime" name="rdvTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="rdvType">Type *</label>
+                    <select id="rdvType" name="rdvType" required>
+                        <option value="Appel">Appel</option>
+                        <option value="Visio">Visio</option>
+                        <option value="Physique">Physique</option>
+                    </select>
+                </div>
+                <div class="form-group full-width">
+                    <label for="rdvComment">Commentaire</label>
+                    <textarea id="rdvComment" name="rdvComment"></textarea>
+                </div>
+                <div class="panel-actions full-width">
+                    <button type="button" class="btn-modify" id="btnModifyRdv" onclick="enableRdvEdit(); return false;" style="display: none;">Modifier</button>
+                    <button type="submit" class="btn-save" id="btnSaveRdv" style="display: none;">Enregistrer</button>
+                    <button type="button" class="btn-delete" id="btnDeleteRdv" onclick="deleteRdv(); return false;" style="display: none;">Supprimer</button>
+                    <button type="button" class="btn-cancel" onclick="closeRdvModal()">Fermer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Modal Liste Clients -->
+    <div class="modal-overlay" id="clientsListModal" onclick="closeClientsListModal(event)">
+        <div class="modal modal-clients-list" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Liste des clients</h2>
+                <button class="modal-close" onclick="closeClientsListModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-clients-content" id="clientsListContent">
+                <!-- Liste complète des clients sera affichée ici -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal Liste RDV -->
+    <div class="modal-overlay" id="rdvListModal" onclick="closeRdvListModal(event)">
+        <div class="modal modal-clients-list" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h2 class="modal-title">Liste des rendez-vous</h2>
+                <button class="modal-close" onclick="closeRdvListModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-clients-content" id="rdvListContent">
+                <!-- Liste complète des RDV sera affichée ici -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // PROTECTION D'ACCÈS
+        // ============================================
+        (function() {
+            const userRole = localStorage.getItem('role');
+            if (userRole !== 'COMMERCIAL') {
+                window.location.href = 'pro-login.html';
+                return;
+            }
+        })();
+        
+        // Récupérer l'ID du commercial connecté
+        const commercialId = parseInt(localStorage.getItem('userId') || '0');
+        
+        // Données globales - isolées par commercial
+        let clients = JSON.parse(localStorage.getItem(`clients_commercial_${commercialId}`) || '[]');
+        let rdv = JSON.parse(localStorage.getItem(`rdv_commercial_${commercialId}`) || '[]');
+        let contrats = JSON.parse(localStorage.getItem(`contrats_commercial_${commercialId}`) || '[]');
+        
+        // Charger le profil depuis localStorage (synchronisé lors de la connexion)
+        let profile = JSON.parse(localStorage.getItem('profile') || '{}');
+        
+        // Si pas de profil, créer un profil par défaut basé sur l'ID
+        if (!profile.name) {
+            profile = {
+                name: 'Commercial',
+                email: '',
+                phone: '',
+                vendeur: `#${String(commercialId).padStart(3, '0')}`,
+                role: 'Commercial MetaLink',
+                commercialId: commercialId
+            };
+            localStorage.setItem('profile', JSON.stringify(profile));
+        }
+        
+        // Initialisation
+        function init() {
+            updateProfileDisplay();
+            updateClientsDisplay();
+            updateRdvDisplay();
+            updateStats();
+            updateStatusDisplay();
+        }
+        
+        function updateProfileDisplay() {
+            document.getElementById('profileName').textContent = profile.name;
+            document.getElementById('profileRole').textContent = profile.role;
+            document.getElementById('profileEmail').textContent = profile.email;
+            document.getElementById('profilePhone').textContent = profile.phone;
+            document.getElementById('profileVendeur').textContent = profile.vendeur;
+            document.getElementById('profilePhoto').textContent = profile.name.charAt(0).toUpperCase();
+        }
+        
+        function updateClientsDisplay() {
+            displayLastClients();
+        }
+        
+        function displayLastClients() {
+            const container = document.getElementById('clientsLastList');
+            
+            let sortedClients = [...clients].sort((a, b) => b.id - a.id);
+            
+            // Prendre les 3 premiers
+            const lastClients = sortedClients.slice(0, 3);
+            
+            container.innerHTML = '';
+            
+            if (lastClients.length === 0) {
+                container.innerHTML = '<div style="text-align: center; font-size: 0.75rem; color: var(--text-muted); padding: 1rem; width: 100%;">Aucun client</div>';
+                return;
+            }
+            
+            lastClients.forEach(client => {
+                const item = document.createElement('div');
+                item.className = 'client-item-card';
+                item.onclick = () => openClientModal(client.id);
+                item.innerHTML = `
+                    <div class="client-item-name">${client.nomClient || 'Sans nom'}</div>
+                    ${client.contact ? `<div class="client-item-company">${client.contact}</div>` : ''}
+                    <div class="client-item-status">${getStatutLabel(client.statut)}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function getStatutLabel(statut) {
+            const labels = {
+                'en-attente': 'En attente',
+                'en-cours': 'En cours',
+                'valide': 'Validé',
+                'non-valide': 'Non validé'
+            };
+            return labels[statut] || statut;
+        }
+        
+        // Fonction supprimée - non utilisée
+        
+        function updateStatusDisplay() {
+            const statusStats = document.getElementById('statusStats');
+            if (!statusStats) return;
+            
+            // Calculer les statistiques des contrats
+            const valides = contrats.filter(c => c.statut === 'signe' || c.statut === 'paye').length;
+            const nonValides = contrats.filter(c => c.statut === 'non-valide').length;
+            const enAttente = contrats.filter(c => c.statut === 'brouillon' || c.statut === 'envoye' || c.statut === 'en-signature').length;
+            const total = contrats.length;
+            
+            // Générer le HTML
+            statusStats.innerHTML = `
+                <div class="status-item">
+                    <span class="status-label">Validés</span>
+                    <span class="status-value valid">${valides}</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">En attente</span>
+                    <span class="status-value pending">${enAttente}</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Non validés</span>
+                    <span class="status-value invalid">${nonValides}</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">Total</span>
+                    <span class="status-value">${total}</span>
+                </div>
+            `;
+        }
+        
+        // Mise à jour de l'affichage des RDV
+        function updateRdvDisplay() {
+            displayLastRdv();
+            updateRdvStats();
+        }
+        
+        // Afficher les 3 derniers RDV en ligne
+        function displayLastRdv() {
+            const container = document.getElementById('rdvLastList');
+            
+            // Trier par date décroissante pour avoir les plus récents
+            let sortedRdv = [...rdv].sort((a, b) => {
+                const dateA = new Date(a.date + ' ' + a.heure);
+                const dateB = new Date(b.date + ' ' + b.heure);
+                return dateB - dateA;
+            });
+            
+            // Prendre les 3 premiers
+            const lastRdv = sortedRdv.slice(0, 3);
+            
+            container.innerHTML = '';
+            
+            if (lastRdv.length === 0) {
+                container.innerHTML = '<div style="text-align: center; font-size: 0.75rem; color: var(--text-muted); padding: 1rem; width: 100%;">Aucun RDV</div>';
+                return;
+            }
+            
+            lastRdv.forEach(rdvItem => {
+                const item = document.createElement('div');
+                item.className = 'rdv-item-card';
+                item.onclick = () => openRdvModal(rdvItem.id);
+                const date = new Date(rdvItem.date);
+                const dateStr = date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short' });
+                item.innerHTML = `
+                    <div class="rdv-item-client">${rdvItem.client || 'Sans client'}</div>
+                    <div class="rdv-item-date">${dateStr} à ${rdvItem.heure || ''}</div>
+                    <div class="rdv-item-type">${rdvItem.type || ''}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        
+        // Mise à jour des statistiques
+        function updateStats() {
+            const signes = contrats.filter(c => c.statut === 'signe' || c.statut === 'paye').length;
+            const actifs = clients.filter(c => c.statut === 'en-cours' || c.statut === 'valide').length;
+            
+            const totalSigne = contrats.reduce((sum, c) => sum + (c.montant || 0), 0);
+            const paye = contrats.filter(c => c.statut === 'paye').reduce((sum, c) => sum + (c.montant || 0), 0);
+            const enAttente = totalSigne - paye;
+            
+            document.getElementById('statContrats').innerHTML = signes + '<span class="stat-mini-label">total</span>';
+            document.getElementById('statClients').textContent = actifs;
+            document.getElementById('statTotal').textContent = formatMoney(totalSigne);
+            document.getElementById('statAttente').textContent = formatMoney(enAttente);
+            
+            const percentPaye = totalSigne > 0 ? Math.round((paye / totalSigne) * 100) : 0;
+            const gaugeFill = document.getElementById('gaugeFill');
+            const gaugeText = document.getElementById('gaugeText');
+            if (gaugeFill) gaugeFill.style.width = percentPaye + '%';
+            if (gaugeText) gaugeText.textContent = totalSigne > 0 ? percentPaye + '% payé' : '0% payé';
+            
+            // Mettre à jour l'affichage du statut des contrats
+            updateStatusDisplay();
+        }
+        
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: 0 }).format(amount);
+        }
+        
+        // Gestion du profil
+        function openProfileModal() {
+            const modal = document.getElementById('profileModal');
+            document.getElementById('editName').value = profile.name;
+            document.getElementById('editEmail').value = profile.email;
+            document.getElementById('editPhone').value = profile.phone;
+            document.getElementById('editVendeur').value = profile.vendeur;
+            document.getElementById('editRole').value = profile.role;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeProfileModal(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+            const modal = document.getElementById('profileModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        function saveProfile(event) {
+            event.preventDefault();
+            profile.name = document.getElementById('editName').value;
+            profile.email = document.getElementById('editEmail').value;
+            profile.phone = document.getElementById('editPhone').value;
+            profile.vendeur = document.getElementById('editVendeur').value;
+            profile.role = document.getElementById('editRole').value;
+            
+            localStorage.setItem('profile', JSON.stringify(profile));
+            updateProfileDisplay();
+            closeProfileModal();
+        }
+        
+        // Gestion du modal Client
+        let editClientId = null;
+        
+        function openClientModal(clientId = null) {
+            editClientId = clientId;
+            const modal = document.getElementById('clientModal');
+            const form = document.getElementById('clientForm');
+            const title = document.getElementById('clientModalTitle');
+            const btnModify = document.getElementById('btnModifyClient');
+            const btnSave = document.getElementById('btnSaveClient');
+            
+            // Désactiver tous les champs par défaut
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => input.disabled = true);
+            
+            if (clientId) {
+                const client = clients.find(c => c.id === clientId);
+                if (client) {
+                    title.textContent = 'Fiche client';
+                    document.getElementById('clientNom').value = client.nomClient || '';
+                    document.getElementById('clientContact').value = client.contact || '';
+                    document.getElementById('clientEmail').value = client.email || '';
+                    document.getElementById('clientTelephone').value = client.telephone || '';
+                    document.getElementById('clientSecteur').value = client.secteur || '';
+                    document.getElementById('clientType').value = client.typeProjet || '';
+                    document.getElementById('clientNotes').value = client.notes || '';
+                    
+                    // Mode visualisation : afficher "Modifier" et "Supprimer", cacher "Enregistrer"
+                    const btnDelete = document.getElementById('btnDeleteClient');
+                    btnModify.style.display = 'block';
+                    btnSave.style.display = 'none';
+                    btnDelete.style.display = 'block';
+                }
+            } else {
+                title.textContent = 'Créer une fiche client';
+                form.reset();
+                
+                // Mode création : activer tous les champs, afficher "Enregistrer", cacher "Modifier" et "Supprimer"
+                const btnDelete = document.getElementById('btnDeleteClient');
+                inputs.forEach(input => input.disabled = false);
+                btnModify.style.display = 'none';
+                btnSave.style.display = 'block';
+                btnDelete.style.display = 'none';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function enableClientEdit() {
+            const form = document.getElementById('clientForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            const btnModify = document.getElementById('btnModifyClient');
+            const btnSave = document.getElementById('btnSaveClient');
+            
+            // Activer tous les champs
+            inputs.forEach(input => input.disabled = false);
+            
+            // Afficher "Enregistrer", cacher "Modifier" et "Supprimer"
+            const btnDelete = document.getElementById('btnDeleteClient');
+            btnModify.style.display = 'none';
+            btnSave.style.display = 'block';
+            btnDelete.style.display = 'none';
+        }
+        
+        function closeClientModal(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+            const modal = document.getElementById('clientModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            editClientId = null;
+            
+            // Réinitialiser l'état des boutons
+            const btnModify = document.getElementById('btnModifyClient');
+            const btnSave = document.getElementById('btnSaveClient');
+            const btnDelete = document.getElementById('btnDeleteClient');
+            btnModify.style.display = 'none';
+            btnSave.style.display = 'none';
+            btnDelete.style.display = 'none';
+        }
+        
+        function saveClient(event) {
+            event.preventDefault();
+            
+            const clientData = {
+                nomClient: document.getElementById('clientNom').value,
+                contact: document.getElementById('clientContact').value,
+                email: document.getElementById('clientEmail').value,
+                telephone: document.getElementById('clientTelephone').value,
+                secteur: document.getElementById('clientSecteur').value,
+                statut: editClientId ? (clients.find(c => c.id === editClientId)?.statut || 'en-attente') : 'en-attente',
+                budget: editClientId ? (clients.find(c => c.id === editClientId)?.budget || 0) : 0,
+                typeProjet: document.getElementById('clientType').value,
+                notes: document.getElementById('clientNotes').value
+            };
+            
+            if (editClientId) {
+                const index = clients.findIndex(c => c.id === editClientId);
+                if (index !== -1) {
+                    clients[index] = { ...clients[index], ...clientData };
+                }
+            } else {
+                const newId = clients.length > 0 ? Math.max(...clients.map(c => c.id)) + 1 : 1;
+                clients.push({ id: newId, ...clientData, dateCreation: new Date().toISOString() });
+            }
+            
+            localStorage.setItem(`clients_commercial_${commercialId}`, JSON.stringify(clients));
+            
+            // Synchroniser avec Admin
+            syncClientToAdmin(editClientId ? clients.find(c => c.id === editClientId) : clients[clients.length - 1], commercialId);
+            
+            updateClientsDisplay();
+            updateStats();
+            
+            // Si on était en mode édition, revenir en mode visualisation
+            if (editClientId) {
+                const form = document.getElementById('clientForm');
+                const inputs = form.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => input.disabled = true);
+                
+                const btnModify = document.getElementById('btnModifyClient');
+                const btnSave = document.getElementById('btnSaveClient');
+                const btnDelete = document.getElementById('btnDeleteClient');
+                btnModify.style.display = 'block';
+                btnSave.style.display = 'none';
+                btnDelete.style.display = 'block';
+            } else {
+                closeClientModal();
+            }
+        }
+        
+        function deleteClient() {
+            if (!editClientId) {
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce client ? Cette action est irréversible.')) {
+                const index = clients.findIndex(c => c.id === editClientId);
+                if (index !== -1) {
+                    const clientToDelete = clients[index];
+                    clients.splice(index, 1);
+                    localStorage.setItem(`clients_commercial_${commercialId}`, JSON.stringify(clients));
+                    
+                    // Synchroniser la suppression avec Admin
+                    const adminClients = JSON.parse(localStorage.getItem('metalink_clients') || '[]');
+                    const adminIndex = adminClients.findIndex(c => c.id === editClientId);
+                    if (adminIndex >= 0) {
+                        adminClients.splice(adminIndex, 1);
+                        localStorage.setItem('metalink_clients', JSON.stringify(adminClients));
+                    }
+                    
+                    updateClientsDisplay();
+                    updateStats();
+                    closeClientModal();
+                }
+            }
+        }
+        
+        // Synchroniser client avec Admin
+        function syncClientToAdmin(client, commercialId) {
+            const adminClients = JSON.parse(localStorage.getItem('metalink_clients') || '[]');
+            const existingIndex = adminClients.findIndex(c => c.id === client.id);
+            
+            const adminClient = {
+                id: client.id,
+                nom: client.contact?.split(' ')[1] || '',
+                prenom: client.contact?.split(' ')[0] || '',
+                email: client.email || '',
+                telephone: client.telephone || '',
+                entreprise: client.nomClient || '',
+                type_activite: client.secteur || '',
+                type_projet: client.typeProjet || '',
+                statut: client.statut === 'en-attente' ? 'prospect' : client.statut === 'en-cours' ? 'en_cours' : client.statut === 'valide' ? 'signe' : 'prospect',
+                commercial_id: commercialId,
+                date_creation: client.dateCreation || new Date().toISOString().split('T')[0],
+                notes_internes: client.notes || '',
+            };
+            
+            if (existingIndex >= 0) {
+                adminClients[existingIndex] = adminClient;
+            } else {
+                adminClients.push(adminClient);
+            }
+            
+            localStorage.setItem('metalink_clients', JSON.stringify(adminClients));
+        }
+        
+        // Gestion du modal Contrat
+        // Gestion du modal RDV
+        let editRdvId = null;
+        
+        function openRdvModal(rdvId = null) {
+            editRdvId = rdvId;
+            const modal = document.getElementById('rdvModal');
+            const form = document.getElementById('rdvForm');
+            const title = document.getElementById('rdvModalTitle');
+            const clientInput = document.getElementById('rdvClient');
+            const clientsList = document.getElementById('rdvClientsList');
+            const btnModify = document.getElementById('btnModifyRdv');
+            const btnSave = document.getElementById('btnSaveRdv');
+            const btnDelete = document.getElementById('btnDeleteRdv');
+            
+            // Désactiver tous les champs par défaut
+            const inputs = form.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => input.disabled = true);
+            
+            // Remplir le datalist des clients
+            clientsList.innerHTML = '';
+            clients.forEach(client => {
+                const option = document.createElement('option');
+                option.value = client.nomClient || client.contact || 'Client sans nom';
+                clientsList.appendChild(option);
+            });
+            
+            if (rdvId) {
+                const rdvToEdit = rdv.find(r => r.id === rdvId);
+                if (rdvToEdit) {
+                    title.textContent = 'Rendez-vous';
+                    clientInput.value = rdvToEdit.client || '';
+                    document.getElementById('rdvDate').value = rdvToEdit.date || '';
+                    document.getElementById('rdvTime').value = rdvToEdit.heure || '';
+                    document.getElementById('rdvType').value = rdvToEdit.type || 'Appel';
+                    document.getElementById('rdvComment').value = rdvToEdit.notes || '';
+                    
+                    // Mode visualisation : afficher "Modifier" et "Supprimer", cacher "Enregistrer"
+                    btnModify.style.display = 'block';
+                    btnDelete.style.display = 'block';
+                    btnSave.style.display = 'none';
+                }
+            } else {
+                title.textContent = 'Créer un rendez-vous';
+                form.reset();
+                // Définir la date du jour par défaut
+                const today = new Date().toISOString().split('T')[0];
+                document.getElementById('rdvDate').value = today;
+                document.getElementById('rdvType').value = 'Appel';
+                
+                // Mode création : activer tous les champs, afficher "Enregistrer", cacher "Modifier" et "Supprimer"
+                inputs.forEach(input => input.disabled = false);
+                btnModify.style.display = 'none';
+                btnDelete.style.display = 'none';
+                btnSave.style.display = 'block';
+            }
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function enableRdvEdit() {
+            const form = document.getElementById('rdvForm');
+            const inputs = form.querySelectorAll('input, select, textarea');
+            const btnModify = document.getElementById('btnModifyRdv');
+            const btnSave = document.getElementById('btnSaveRdv');
+            const btnDelete = document.getElementById('btnDeleteRdv');
+            
+            // Activer tous les champs
+            inputs.forEach(input => input.disabled = false);
+            
+            // Afficher "Enregistrer", cacher "Modifier" et "Supprimer"
+            btnModify.style.display = 'none';
+            btnDelete.style.display = 'none';
+            btnSave.style.display = 'block';
+        }
+        
+        function deleteRdv() {
+            if (!editRdvId) {
+                return;
+            }
+            
+            if (confirm('Êtes-vous sûr de vouloir supprimer ce rendez-vous ?')) {
+                const index = rdv.findIndex(r => r.id === editRdvId);
+                if (index !== -1) {
+                    rdv.splice(index, 1);
+                    localStorage.setItem(`rdv_commercial_${commercialId}`, JSON.stringify(rdv));
+                    
+                    // Synchroniser la suppression avec Admin
+                    const adminRdv = JSON.parse(localStorage.getItem('metalink_rdv') || '[]');
+                    const adminIndex = adminRdv.findIndex(r => r.id === editRdvId);
+                    if (adminIndex >= 0) {
+                        adminRdv.splice(adminIndex, 1);
+                        localStorage.setItem('metalink_rdv', JSON.stringify(adminRdv));
+                    }
+                    
+                    updateRdvDisplay();
+                    closeRdvModal();
+                }
+            }
+        }
+        
+        function closeRdvModal(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+            const modal = document.getElementById('rdvModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            editRdvId = null;
+            
+            // Réinitialiser l'état des boutons
+            const btnModify = document.getElementById('btnModifyRdv');
+            const btnSave = document.getElementById('btnSaveRdv');
+            const btnDelete = document.getElementById('btnDeleteRdv');
+            btnModify.style.display = 'none';
+            btnSave.style.display = 'none';
+            btnDelete.style.display = 'none';
+        }
+        
+        // Gestion de la modal Liste des Clients
+        function openClientsListModal() {
+            const modal = document.getElementById('clientsListModal');
+            displayClientsList();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeClientsListModal(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+            const modal = document.getElementById('clientsListModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Afficher la liste complète des clients dans la modal
+        function displayClientsList() {
+            const container = document.getElementById('clientsListContent');
+            
+            // Trier par ID décroissant
+            let sortedClients = [...clients].sort((a, b) => b.id - a.id);
+            
+            container.innerHTML = '';
+            
+            if (sortedClients.length === 0) {
+                container.innerHTML = '<div style="text-align: center; font-size: 0.875rem; color: var(--text-muted); padding: 2rem;">Aucun client</div>';
+                return;
+            }
+            
+            sortedClients.forEach(client => {
+                const item = document.createElement('div');
+                item.className = 'modal-client-item';
+                item.onclick = () => {
+                    closeClientsListModal();
+                    setTimeout(() => openClientModal(client.id), 300);
+                };
+                item.innerHTML = `
+                    <div class="modal-client-info">
+                        <div class="modal-client-name">${client.nomClient || 'Sans nom'}</div>
+                        ${client.contact ? `<div class="modal-client-company">${client.contact}</div>` : ''}
+                    </div>
+                    <div class="modal-client-status-badge ${getStatutClass(client.statut)}">${getStatutLabel(client.statut)}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function getStatutClass(statut) {
+            const classes = {
+                'en-attente': 'status-en-attente',
+                'en-cours': 'status-en-cours',
+                'valide': 'status-valide',
+                'non-valide': 'status-non-valide'
+            };
+            return classes[statut] || 'status-en-cours';
+        }
+        
+        // Gestion de la modal Liste des RDV
+        function openRdvListModal() {
+            const modal = document.getElementById('rdvListModal');
+            displayRdvList();
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeRdvListModal(event) {
+            if (event && event.target !== event.currentTarget) {
+                return;
+            }
+            const modal = document.getElementById('rdvListModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        // Afficher la liste complète des RDV dans la modal
+        function displayRdvList() {
+            const container = document.getElementById('rdvListContent');
+            
+            // Trier par date décroissante
+            let sortedRdv = [...rdv].sort((a, b) => {
+                const dateA = new Date(a.date + ' ' + a.heure);
+                const dateB = new Date(b.date + ' ' + b.heure);
+                return dateB - dateA;
+            });
+            
+            container.innerHTML = '';
+            
+            if (sortedRdv.length === 0) {
+                container.innerHTML = '<div style="text-align: center; font-size: 0.875rem; color: var(--text-muted); padding: 2rem;">Aucun rendez-vous</div>';
+                return;
+            }
+            
+            sortedRdv.forEach(rdvItem => {
+                const item = document.createElement('div');
+                item.className = 'modal-client-item';
+                item.onclick = () => {
+                    closeRdvListModal();
+                    setTimeout(() => openRdvModal(rdvItem.id), 300);
+                };
+                const date = new Date(rdvItem.date);
+                const dateStr = date.toLocaleDateString('fr-FR', { day: '2-digit', month: 'short', year: 'numeric' });
+                item.innerHTML = `
+                    <div class="modal-client-info">
+                        <div class="modal-client-name">${rdvItem.client || 'Sans client'}</div>
+                        <div class="modal-client-company">${dateStr} à ${rdvItem.heure || ''} - ${rdvItem.type || ''}</div>
+                    </div>
+                `;
+                container.appendChild(item);
+            });
+        }
+        
+        function saveRdv(event) {
+            event.preventDefault();
+            
+            const rdvData = {
+                client: document.getElementById('rdvClient').value,
+                date: document.getElementById('rdvDate').value,
+                heure: document.getElementById('rdvTime').value,
+                type: document.getElementById('rdvType').value,
+                notes: document.getElementById('rdvComment').value
+            };
+            
+            if (!rdvData.client || !rdvData.date || !rdvData.heure) {
+                alert('Veuillez remplir tous les champs obligatoires');
+                return;
+            }
+            
+            // Trouver le clientId si possible
+            const client = clients.find(c => 
+                (c.nomClient && c.nomClient === rdvData.client) || 
+                (c.contact && c.contact === rdvData.client)
+            );
+            
+            let savedRdv;
+            if (editRdvId) {
+                const index = rdv.findIndex(r => r.id === editRdvId);
+                if (index !== -1) {
+                    rdv[index] = { ...rdv[index], ...rdvData, clientId: client ? client.id : null };
+                    savedRdv = rdv[index];
+                }
+            } else {
+                const newId = rdv.length > 0 ? Math.max(...rdv.map(r => r.id)) + 1 : 1;
+                savedRdv = { id: newId, clientId: client ? client.id : null, ...rdvData };
+                rdv.push(savedRdv);
+            }
+            
+            localStorage.setItem(`rdv_commercial_${commercialId}`, JSON.stringify(rdv));
+            
+            // Synchroniser avec Admin
+            syncRdvToAdmin(savedRdv, commercialId);
+            
+            updateRdvDisplay();
+            
+            // Si on était en mode édition, revenir en mode visualisation
+            if (editRdvId) {
+                const form = document.getElementById('rdvForm');
+                const inputs = form.querySelectorAll('input, select, textarea');
+                inputs.forEach(input => input.disabled = true);
+                
+                const btnModify = document.getElementById('btnModifyRdv');
+                const btnSave = document.getElementById('btnSaveRdv');
+                const btnDelete = document.getElementById('btnDeleteRdv');
+                btnModify.style.display = 'block';
+                btnDelete.style.display = 'block';
+                btnSave.style.display = 'none';
+            } else {
+                closeRdvModal();
+            }
+        }
+        
+        // Synchroniser RDV avec Admin
+        function syncRdvToAdmin(rdvItem, commercialId) {
+            const adminRdv = JSON.parse(localStorage.getItem('metalink_rdv') || '[]');
+            const existingIndex = adminRdv.findIndex(r => r.id === rdvItem.id);
+            
+            const adminRdvData = {
+                id: rdvItem.id,
+                client_id: rdvItem.clientId || null,
+                commercial_id: commercialId,
+                type: rdvItem.type || 'Appel',
+                date_heure: `${rdvItem.date}T${rdvItem.heure}:00`,
+                commentaire: rdvItem.notes || ''
+            };
+            
+            if (existingIndex >= 0) {
+                adminRdv[existingIndex] = adminRdvData;
+            } else {
+                adminRdv.push(adminRdvData);
+            }
+            
+            localStorage.setItem('metalink_rdv', JSON.stringify(adminRdv));
+        }
+        
+        // Fonction de déconnexion - améliorée sans confirmation
+        function logout() {
+            // Nettoyer toutes les données de session
+            localStorage.removeItem('role');
+            localStorage.removeItem('userId');
+            localStorage.removeItem('username');
+            
+            // Redirection immédiate sans confirmation
+            window.location.href = 'pro-login.html';
+        }
+        
+        // Sauvegarde des données
+        function saveData() {
+            localStorage.setItem(`clients_commercial_${commercialId}`, JSON.stringify(clients));
+            localStorage.setItem(`rdv_commercial_${commercialId}`, JSON.stringify(rdv));
+            localStorage.setItem(`contrats_commercial_${commercialId}`, JSON.stringify(contrats));
+        }
+        
+        function initializeDashboard() {
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        }
+        
+        initializeDashboard();
+        
+        // Écouter les changements depuis d'autres pages
+        window.addEventListener('storage', function(e) {
+            const clientsKey = `clients_commercial_${commercialId}`;
+            const rdvKey = `rdv_commercial_${commercialId}`;
+            const contratsKey = `contrats_commercial_${commercialId}`;
+            
+            if (e.key === clientsKey || e.key === rdvKey || e.key === contratsKey) {
+                clients = JSON.parse(localStorage.getItem(clientsKey) || '[]');
+                rdv = JSON.parse(localStorage.getItem(rdvKey) || '[]');
+                contrats = JSON.parse(localStorage.getItem(contratsKey) || '[]');
+                init();
+            }
+        });
+        
+        // Fermeture modale avec Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const clientsModal = document.getElementById('clientsListModal');
+                if (clientsModal && clientsModal.classList.contains('active')) {
+                    closeClientsListModal();
+                }
+            }
+        });
+        
+        // Vérifier les paramètres URL pour les mises à jour
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('updated') === 'true') {
+            clients = JSON.parse(localStorage.getItem('clients')) || clients;
+            rdv = JSON.parse(localStorage.getItem('rdv')) || rdv;
+            contrats = JSON.parse(localStorage.getItem('contrats')) || contrats;
+            init();
+            window.history.replaceState({}, document.title, window.location.pathname);
+        }
+    </script>
+</body>
+</html>

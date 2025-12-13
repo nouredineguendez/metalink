@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - MetaLink</title>
+    <!-- Styles à adapter selon votre design -->
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 2rem;
+            background: #f5f7fa;
+        }
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .form-field {
+            margin-bottom: 1rem;
+        }
+        .form-field label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        .form-field input,
+        .form-field textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+        .form-field textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        .submit-btn {
+            padding: 0.75rem 1.5rem;
+            background: #4299e1;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .submit-btn:hover {
+            background: #3182ce;
+        }
+        .submit-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        .alert {
+            padding: 0.75rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+        }
+    </style>
+</head>
+<body>
+    <div class="contact-form">
+        <h1>Contactez-nous</h1>
+        <div id="formAlert" class="alert" style="display: none;"></div>
+        
+        <form id="contactForm">
+            <!-- Honeypot anti-spam (invisible) -->
+            <input type="text" name="website" style="position: absolute; left: -9999px; opacity: 0; pointer-events: none; tabindex: -1;" autocomplete="off" aria-hidden="true">
+            
+            <div class="form-field">
+                <label for="name">Nom complet *</label>
+                <input id="name" type="text" name="nom-complet" placeholder="Votre nom complet" required>
+            </div>
+            
+            <div class="form-field">
+                <label for="email">Email *</label>
+                <input id="email" type="email" name="email" placeholder="votre@email.com" required>
+            </div>
+            
+            <div class="form-field">
+                <label for="phone">Téléphone</label>
+                <input id="phone" type="tel" name="telephone" placeholder="Votre numéro">
+            </div>
+            
+            <div class="form-field">
+                <label for="project">Votre projet *</label>
+                <textarea id="project" name="projet" rows="4" placeholder="Décrivez votre projet..." required></textarea>
+            </div>
+            
+            <div class="form-field">
+                <label>Domaines (optionnel)</label>
+                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                    <button type="button" class="pill" data-domain="services">Services</button>
+                    <button type="button" class="pill" data-domain="commerce">Commerce</button>
+                    <button type="button" class="pill" data-domain="professionnel">Professionnel</button>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn">Envoyer</button>
+        </form>
+    </div>
+
+    <script>
+        const API_BASE = '/api';
+        const domainPills = document.querySelectorAll('.pill[data-domain]');
+        
+        // Gestion des pills de domaine
+        domainPills.forEach(pill => {
+            pill.addEventListener('click', () => {
+                if (pill.classList.contains('is-active')) {
+                    pill.classList.remove('is-active');
+                } else {
+                    pill.classList.add('is-active');
+                }
+            });
+        });
+        
+        // Formulaire de contact
+        const contactForm = document.getElementById('contactForm');
+        const formAlert = document.getElementById('formAlert');
+
+        if (contactForm) {
+            contactForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                // Vérification honeypot
+                const honeypot = contactForm.querySelector('input[name="website"]');
+                if (honeypot && honeypot.value) {
+                    // Bot détecté, ignorer silencieusement
+                    return;
+                }
+                
+                const submitButton = contactForm.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                // Désactiver le bouton
+                submitButton.disabled = true;
+                submitButton.textContent = 'Envoi en cours...';
+                formAlert.style.display = 'none';
+                
+                try {
+                    // Récupérer les domaines sélectionnés
+                    const activePills = contactForm.querySelectorAll('.pill.is-active');
+                    const domaines = Array.from(activePills).map(pill => pill.getAttribute('data-domain'));
+                    
+                    // Préparer les données
+                    const formData = {
+                        'nom-complet': contactForm.querySelector('[name="nom-complet"]').value,
+                        email: contactForm.querySelector('[name="email"]').value,
+                        telephone: contactForm.querySelector('[name="telephone"]').value || '',
+                        projet: contactForm.querySelector('[name="projet"]').value
+                    };
+                    
+                    // Ajouter les domaines si présents
+                    if (domaines.length > 0) {
+                        formData.domaines = domaines.join(',');
+                    }
+                    
+                    // Envoyer à l'API
+                    const response = await fetch(`${API_BASE}/leads`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                    
+                    const data = await response.json();
+                    
+                    if (response.ok && data.success) {
+                        // Succès
+                        formAlert.className = 'alert alert-success';
+                        formAlert.textContent = data.message || 'Votre demande a été envoyée avec succès. Nous vous répondrons rapidement.';
+                        formAlert.style.display = 'block';
+                        
+                        // Réinitialiser le formulaire
+                        contactForm.reset();
+                        domainPills.forEach(p => p.classList.remove('is-active'));
+                        
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+                    } else {
+                        // Erreur
+                        throw new Error(data.message || 'Erreur lors de l\'envoi');
+                    }
+                } catch (error) {
+                    console.error('Erreur envoi formulaire:', error);
+                    formAlert.className = 'alert alert-error';
+                    formAlert.textContent = error.message || 'Erreur lors de l\'envoi. Veuillez réessayer.';
+                    formAlert.style.display = 'block';
+                    
+                    submitButton.textContent = originalText;
+                    submitButton.disabled = false;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+

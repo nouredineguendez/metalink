@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="METALINK - Espace Pro - Connexion">
+    <title>Espace Pro - METALINK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .login-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+        }
+        
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 3rem 2.5rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--glass-radius);
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .login-title {
+            font-size: 1.75rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        .login-subtitle {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+        
+        .form-group label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+        
+        .form-group input {
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(180, 195, 210, 0.4);
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            transition: var(--transition);
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.8);
+            border-color: rgba(127, 140, 159, 0.6);
+            box-shadow: 0 0 0 3px rgba(127, 140, 159, 0.1);
+        }
+        
+        .form-group input::placeholder {
+            color: var(--text-muted);
+        }
+        
+        .login-button {
+            padding: 0.875rem 1.5rem;
+            background: rgba(127, 140, 159, 0.2);
+            border: 1px solid rgba(127, 140, 159, 0.3);
+            color: var(--text-primary);
+            border-radius: 12px;
+            font-size: 0.9375rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 0.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        
+        .login-button:hover {
+            background: rgba(127, 140, 159, 0.3);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+        
+        .error-message {
+            color: #d32f2f;
+            font-size: 0.875rem;
+            text-align: center;
+            margin-top: -1rem;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        #twofa-step {
+            display: none;
+        }
+        
+        #twofa-step h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            text-align: center;
+        }
+        
+        #twofa-step p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        #twofa-input {
+            text-align: center;
+            letter-spacing: 0.5rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+        
+        .twofa-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .twofa-actions button {
+            flex: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-background"></div>
+    <div class="hero-gradient-overlay"></div>
+    
+    <div style="position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+        <a href="index.html" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'; this.style.transform='translateX(-50%) scale(1.1)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateX(-50%) scale(1)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: rgba(20, 25, 35, 0.9);">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+    </div>
+    
+    <div class="login-container">
+        <div class="login-card glass-surface">
+            <h1 class="login-title">MetaLink Pro</h1>
+            <p class="login-subtitle">Accès réservé aux commerciaux et partenaires.</p>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Identifiant (login ou email)</label>
+                    <input type="text" id="username" name="username" placeholder="Votre login ou email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Mot de passe</label>
+                    <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+                </div>
+                
+                <button type="submit" class="login-button">Se connecter</button>
+                
+                <p class="error-message" id="errorMessage">Identifiant ou mot de passe incorrect.</p>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // ============================================
+        // CONFIGURATION DES UTILISATEURS
+        // ============================================
+        const USERS = [
+            {
+                id: 1,
+                username: "nono",
+                password: "0000",
+                role: "ADMIN",
+                twoFactorCode: "123456"
+            }
+        ];
+        
+        // Charger les commerciaux depuis localStorage
+        function loadCommerciauxFromStorage() {
+            const commerciaux = JSON.parse(localStorage.getItem('metalink_commerciaux')) || [];
+            return commerciaux.map(c => ({
+                id: c.id,
+                username: c.login || c.email,
+                password: c.password || '0000',
+                role: 'COMMERCIAL',
+                email: c.email,
+                nom: c.nom,
+                actif: c.actif !== false
+            })).filter(c => c.actif);
+        }
+
+        // ============================================
+        // VARIABLES GLOBALES
+        // ============================================
+        let currentUser = null;
+        let twoFAStep = null;
+
+        // ============================================
+        // FONCTIONS UTILITAIRES
+        // ============================================
+        
+        /**
+         * Crée et initialise le bloc 2FA
+         */
+        function create2FAStep() {
+            const loginCard = document.querySelector('.login-card');
+            
+            const step = document.createElement('div');
+            step.id = 'twofa-step';
+            step.innerHTML = `
+                <h3>Vérification d'accès</h3>
+                <p>Entrez le code de vérification :</p>
+                <form id="twofaForm" class="login-form">
+                    <div class="form-group">
+                        <label for="twofa-input">Code de vérification</label>
+                        <input type="text" id="twofa-input" placeholder="Code 2FA" maxlength="6" pattern="[0-9]{6}" required>
+                    </div>
+                    <p class="error-message" id="twofaError">Code incorrect.</p>
+                    <div class="twofa-actions">
+                        <button type="button" class="login-button" id="twofa-back">Retour</button>
+                        <button type="submit" class="login-button" id="twofa-submit">Valider</button>
+                    </div>
+                </form>
+            `;
+            
+            loginCard.appendChild(step);
+            return step;
+        }
+
+        /**
+         * Sauvegarde la session utilisateur et initialise les données isolées
+         */
+        function saveUserSession(user) {
+            localStorage.setItem("role", user.role);
+            localStorage.setItem("userId", user.id.toString());
+            localStorage.setItem("username", user.username);
+            
+            // Pour les commerciaux : initialiser les données isolées et synchroniser le profil
+            if (user.role === "COMMERCIAL") {
+                const commercialId = user.id;
+                
+                // Initialiser les données isolées pour ce commercial (si elles n'existent pas)
+                if (!localStorage.getItem(`clients_commercial_${commercialId}`)) {
+                    localStorage.setItem(`clients_commercial_${commercialId}`, JSON.stringify([]));
+                }
+                if (!localStorage.getItem(`rdv_commercial_${commercialId}`)) {
+                    localStorage.setItem(`rdv_commercial_${commercialId}`, JSON.stringify([]));
+                }
+                if (!localStorage.getItem(`contrats_commercial_${commercialId}`)) {
+                    localStorage.setItem(`contrats_commercial_${commercialId}`, JSON.stringify([]));
+                }
+                
+                // Synchroniser le profil avec les données admin
+                const commerciaux = JSON.parse(localStorage.getItem('metalink_commerciaux') || '[]');
+                const commercial = commerciaux.find(c => c.id === commercialId);
+                
+                if (commercial) {
+                    const profile = {
+                        name: `${commercial.prenom ? commercial.prenom + ' ' : ''}${commercial.nom}`.trim() || commercial.nom,
+                        email: commercial.email || '',
+                        phone: commercial.telephone || '',
+                        vendeur: `#${String(commercial.id).padStart(3, '0')}`,
+                        role: 'Commercial MetaLink',
+                        commercialId: commercial.id
+                    };
+                    localStorage.setItem('profile', JSON.stringify(profile));
+                }
+            }
+        }
+
+        /**
+         * Affiche l'étape 2FA
+         */
+        function show2FAStep() {
+            document.getElementById('loginForm').style.display = 'none';
+            twoFAStep.style.display = 'block';
+            
+            setTimeout(() => {
+                const input = document.getElementById('twofa-input');
+                if (input) input.focus();
+            }, 100);
+        }
+
+        /**
+         * Cache l'étape 2FA et revient au formulaire principal
+         */
+        function hide2FAStep() {
+            document.getElementById('loginForm').style.display = 'flex';
+            twoFAStep.style.display = 'none';
+            currentUser = null;
+            
+            const input = document.getElementById('twofa-input');
+            const error = document.getElementById('twofaError');
+            
+            if (input) input.value = '';
+            if (error) error.classList.remove('show');
+        }
+
+        /**
+         * Gère la connexion d'un utilisateur commercial
+         */
+        function handleCommercialLogin(user) {
+            saveUserSession(user);
+            window.location.href = 'pro-dashboard.html';
+        }
+
+        /**
+         * Gère la connexion d'un utilisateur admin (après 2FA)
+         */
+        function handleAdminLogin(user) {
+            saveUserSession(user);
+            window.location.href = 'panel-metainfo.html';
+        }
+
+        /**
+         * Valide le code 2FA
+         */
+        function validate2FACode(code) {
+            const errorElement = document.getElementById('twofaError');
+            errorElement.classList.remove('show');
+            
+            if (code === currentUser.twoFactorCode) {
+                handleAdminLogin(currentUser);
+            } else {
+                errorElement.classList.add('show');
+                const input = document.getElementById('twofa-input');
+                if (input) {
+                    input.value = '';
+                    input.focus();
+                }
+            }
+        }
+
+        // ============================================
+        // INITIALISATION
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Créer le bloc 2FA
+            twoFAStep = create2FAStep();
+
+            // Gestion du formulaire de login principal
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value.trim();
+            const password = document.getElementById('password').value.trim();
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.classList.remove('show');
+            
+                // Charger les commerciaux depuis localStorage
+                const commerciaux = loadCommerciauxFromStorage();
+                
+                // Rechercher l'utilisateur dans les utilisateurs statiques
+                let user = USERS.find(u => u.username === username && u.password === password);
+                
+                // Si pas trouvé, chercher dans les commerciaux
+                if (!user) {
+                    user = commerciaux.find(c => 
+                        (c.username === username || c.email === username) && 
+                        c.password === password
+                    );
+                }
+                
+                if (!user) {
+                errorMessage.classList.add('show');
+                    return;
+                }
+                
+                currentUser = user;
+                
+                // Rediriger selon le rôle
+                if (user.role === "COMMERCIAL") {
+                    handleCommercialLogin(user);
+                } else if (user.role === "ADMIN") {
+                    show2FAStep();
+                } else {
+                    errorMessage.classList.add('show');
+                }
+            });
+
+            // Gestion du formulaire 2FA
+            const twoFAForm = document.getElementById('twofaForm');
+            if (twoFAForm) {
+                twoFAForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    const code = document.getElementById('twofa-input').value.trim();
+                    validate2FACode(code);
+                });
+            }
+
+            // Bouton retour depuis 2FA
+            const backButton = document.getElementById('twofa-back');
+            if (backButton) {
+                backButton.addEventListener('click', hide2FAStep);
+            }
+
+            // Formatage automatique du code 2FA (6 chiffres uniquement)
+            const twofaInput = document.getElementById('twofa-input');
+            if (twofaInput) {
+                twofaInput.addEventListener('input', function() {
+                    this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
+

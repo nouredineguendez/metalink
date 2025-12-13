@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - MetaLink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 0.875rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #718096;
+            margin-bottom: 1rem;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        .table-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .table-section h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table-section.priority {
+            border-left: 4px solid #f56565;
+        }
+
+        .table-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .table-controls select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .table-controls label {
+            font-size: 0.875rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .notification-badge {
+            display: inline-block;
+            background: #f56565;
+            color: white;
+            border-radius: 9999px;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f7fafc;
+        }
+
+        th {
+            text-align: left;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        td {
+            padding: 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge-prospect {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .badge-en_cours {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-signe {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-perdu {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .badge-formulaire {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .badge-unpaid {
+            background: #fed7d7;
+            color: #c53030;
+        }
+
+        .badge-scheduled {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-paid {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e53e3e;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            max-width: 500px;
+            width: 90%;
+        }
+
+        .modal-content h3 {
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .modal-content textarea {
+            width: 100%;
+            min-height: 100px;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #718096;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-state p {
+            font-size: 0.875rem;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: white;
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: slideInUp 0.3s ease-out;
+            max-width: 400px;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .toast-success {
+            border-left: 4px solid #48bb78;
+        }
+
+        .toast-error {
+            border-left: 4px solid #f56565;
+        }
+
+        .toast-icon {
+            font-size: 1.25rem;
+        }
+
+        .priority-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #fed7d7;
+            color: #c53030;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 0.75rem;
+        }
+
+        .priority-badge::before {
+            content: '⚡';
+        }
+
+        .confirm-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .confirm-modal.active {
+            display: flex;
+        }
+
+        .confirm-modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 480px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideUp 0.3s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .confirm-modal-content h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.75rem;
+        }
+
+        .confirm-modal-content p {
+            color: #4a5568;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .confirm-modal-content .warning {
+            background: #feebc8;
+            color: #c05621;
+            padding: 0.75rem;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .confirm-modal-content .warning::before {
+            content: '⚠';
+            font-size: 1.25rem;
+        }
+
+        .confirm-modal-actions {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: flex-end;
+        }
+
+        .btn-secondary {
+            padding: 0.75rem 1.5rem;
+            background: #e2e8f0;
+            color: #4a5568;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-secondary:hover {
+            background: #cbd5e0;
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+            pointer-events: none;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Dashboard Administrateur</h1>
+            <p>Gestion des leads, contrats et commissions</p>
+        </div>
+
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-title">Total Clients</div>
+                <div class="card-value" id="totalClients">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Contrats en attente</div>
+                <div class="card-value" id="pendingContracts">-</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Commissions impayées</div>
+                <div class="card-value" id="unpaidCommissions">-</div>
+            </div>
+        </div>
+
+        <!-- Table Leads/Clients -->
+        <div class="table-section">
+            <h2>Leads / Clients</h2>
+            <div class="table-controls">
+                <label>Filtrer par commercial :</label>
+                <select id="filterCommercial">
+                    <option value="all">Tous</option>
+                </select>
+                <label>Filtrer par statut :</label>
+                <select id="filterStatus">
+                    <option value="all">Tous</option>
+                    <option value="lead">Lead</option>
+                    <option value="rdv">RDV</option>
+                    <option value="proposition">Proposition</option>
+                    <option value="signe">Signé</option>
+                    <option value="perdu">Perdu</option>
+                </select>
+            </div>
+            <div id="clientsTable">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+
+        <!-- Table Contrats en attente -->
+        <div class="table-section priority">
+            <h2>
+                Contrats en attente
+                <span class="notification-badge" id="pendingCount">0</span>
+                <span class="priority-badge" id="priorityBadge" style="display: none;">Action prioritaire</span>
+            </h2>
+            <div id="pendingContractsTable">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+
+        <!-- Table Commissions -->
+        <div class="table-section">
+            <h2>Commissions</h2>
+            <div id="commissionsTable">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal refus contrat -->
+    <div class="modal" id="rejectModal">
+        <div class="modal-content">
+            <h3>Refuser le contrat</h3>
+            <p style="margin-bottom: 1rem; color: #718096;">Veuillez indiquer le motif du refus :</p>
+            <textarea id="rejectMotif" placeholder="Motif du refus..."></textarea>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" onclick="closeRejectModal()">Annuler</button>
+                <button class="btn btn-danger" id="rejectConfirmBtn" onclick="confirmReject()">Refuser</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal confirmation validation -->
+    <div class="confirm-modal" id="validateConfirmModal">
+        <div class="confirm-modal-content">
+            <h3>Valider le contrat</h3>
+            <p>Cette action va valider le contrat et générer automatiquement une commission pour le commercial.</p>
+            <div class="warning">Cette action est définitive</div>
+            <div class="confirm-modal-actions">
+                <button class="btn btn-secondary" onclick="closeValidateModal()">Annuler</button>
+                <button class="btn btn-primary" id="validateConfirmBtn" onclick="confirmValidate()">Valider</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/admin';
+        let currentRejectContractId = null;
+        let allClients = [];
+        let allContracts = [];
+        let allCommissions = [];
+
+        // Charger les données au démarrage
+        async function loadDashboard() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/api/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        window.location.href = '/admin/login';
+                        return;
+                    }
+                    throw new Error('Erreur de chargement');
+                }
+
+                const data = await response.json();
+                allClients = data.clients || [];
+                allContracts = data.pendingContracts || [];
+                allCommissions = data.commissions || [];
+                renderDashboard(data);
+            } catch (error) {
+                console.error('Erreur:', error);
+                document.getElementById('clientsTable').innerHTML = '<div class="empty-state">Erreur de chargement</div>';
+            }
+        }
+
+        function renderDashboard(data) {
+            // Stats
+            document.getElementById('totalClients').textContent = allClients.length;
+            document.getElementById('pendingContracts').textContent = allContracts.length;
+            const pendingCount = allContracts.length;
+            document.getElementById('pendingCount').textContent = pendingCount;
+            
+            // Afficher badge prioritaire si contrats en attente
+            const priorityBadge = document.getElementById('priorityBadge');
+            if (pendingCount > 0) {
+                priorityBadge.style.display = 'inline-flex';
+            } else {
+                priorityBadge.style.display = 'none';
+            }
+            
+            document.getElementById('unpaidCommissions').textContent = 
+                allCommissions.filter(c => c.statutPaiement === 'unpaid').length;
+
+            // Populate commercial filter
+            populateCommercialFilter();
+
+            // Table Clients (filtrée)
+            filterAndRenderClients();
+            
+            // Table Contrats
+            renderPendingContractsTable(allContracts);
+            
+            // Table Commissions
+            renderCommissionsTable(allCommissions);
+        }
+
+        function populateCommercialFilter() {
+            const select = document.getElementById('filterCommercial');
+            const commercials = [...new Set(allClients.map(c => c.commercial || 'Non attribué'))];
+            select.innerHTML = '<option value="all">Tous</option>';
+            commercials.forEach(com => {
+                const option = document.createElement('option');
+                option.value = com;
+                option.textContent = com;
+                select.appendChild(option);
+            });
+        }
+
+        function filterAndRenderClients() {
+            const filterCommercial = document.getElementById('filterCommercial').value;
+            const filterStatus = document.getElementById('filterStatus').value;
+            
+            let filtered = [...allClients];
+            
+            if (filterCommercial !== 'all') {
+                filtered = filtered.filter(c => (c.commercial || 'Non attribué') === filterCommercial);
+            }
+            
+            if (filterStatus !== 'all') {
+                filtered = filtered.filter(c => c.statut === filterStatus);
+            }
+            
+            renderClientsTable(filtered);
+        }
+
+        function renderClientsTable(clients) {
+            if (clients.length === 0) {
+                document.getElementById('clientsTable').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">👥</div>
+                        <h3>Aucun client</h3>
+                        <p>Les clients apparaîtront ici une fois créés</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Entreprise</th>
+                            <th>Statut</th>
+                            <th>Origine</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${clients.map(c => {
+                            const nom = escapeHtml(c.nom || 'N/A');
+                            const entreprise = escapeHtml(c.entreprise || '-');
+                            const statut = c.statut || 'N/A';
+                            const origine = escapeHtml(c.origine || 'Commercial');
+                            const date = formatDate(c.date);
+                            return `
+                            <tr>
+                                <td><strong>${nom}</strong></td>
+                                <td>${entreprise}</td>
+                                <td><span class="badge badge-${statut}">${statut}</span></td>
+                                <td><span class="badge badge-formulaire">${origine}</span></td>
+                                <td>${date}</td>
+                            </tr>
+                        `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('clientsTable').innerHTML = html;
+        }
+
+        function renderPendingContractsTable(contracts) {
+            if (contracts.length === 0) {
+                document.getElementById('pendingContractsTable').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">✅</div>
+                        <h3>Aucun contrat en attente</h3>
+                        <p>Tous les contrats ont été traités</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Client</th>
+                            <th>Commercial</th>
+                            <th>Montant</th>
+                            <th>Date envoi</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${contracts.map(ct => {
+                            const clientNom = escapeHtml(ct.clientNom || 'N/A');
+                            const clientEntreprise = escapeHtml(ct.clientEntreprise || '');
+                            const commercial = escapeHtml(ct.commercial || 'N/A');
+                            const montant = formatCurrency(ct.montant || 0);
+                            const dateEnvoi = formatDate(ct.dateEnvoi);
+                            return `
+                            <tr>
+                                <td><strong>${clientNom}</strong>${clientEntreprise ? '<br><small style="color: #718096;">' + clientEntreprise + '</small>' : ''}</td>
+                                <td>${commercial}</td>
+                                <td><strong>${montant}</strong></td>
+                                <td>${dateEnvoi}</td>
+                                <td>
+                                    <button class="btn btn-primary" onclick="validateContract('${ct.id}')" id="btn-validate-${ct.id}">Valider</button>
+                                    <button class="btn btn-danger" onclick="openRejectModal('${ct.id}')" id="btn-reject-${ct.id}">Refuser</button>
+                                </td>
+                            </tr>
+                        `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('pendingContractsTable').innerHTML = html;
+        }
+
+        function renderCommissionsTable(commissions) {
+            if (commissions.length === 0) {
+                document.getElementById('commissionsTable').innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💰</div>
+                        <h3>Aucune commission</h3>
+                        <p>Les commissions apparaîtront après validation de contrats</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Commercial</th>
+                            <th>Client</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th>Date création</th>
+                            <th>Date paiement</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${commissions.map(com => {
+                            const commercial = escapeHtml(com.commercial || 'N/A');
+                            const client = escapeHtml(com.client || 'N/A');
+                            const montant = formatCurrency(com.montant || 0);
+                            const statut = com.statutPaiement || 'N/A';
+                            const dateCreation = formatDate(com.dateCreation);
+                            const datePaiement = com.datePaiement ? formatDate(com.datePaiement) : '-';
+                            return `
+                            <tr>
+                                <td><strong>${commercial}</strong></td>
+                                <td>${client}</td>
+                                <td><strong>${montant}</strong></td>
+                                <td><span class="badge badge-${statut}">${statut}</span></td>
+                                <td>${dateCreation}</td>
+                                <td>${datePaiement}</td>
+                            </tr>
+                        `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            document.getElementById('commissionsTable').innerHTML = html;
+        }
+
+        let currentValidateContractId = null;
+
+        function openValidateModal(contractId) {
+            currentValidateContractId = contractId;
+            document.getElementById('validateConfirmModal').classList.add('active');
+        }
+
+        function closeValidateModal() {
+            document.getElementById('validateConfirmModal').classList.remove('active');
+            currentValidateContractId = null;
+        }
+
+        async function confirmValidate() {
+            if (!currentValidateContractId) return;
+
+            const btn = document.getElementById('validateConfirmBtn');
+            btn.disabled = true;
+            btn.classList.add('btn-loading');
+            btn.textContent = 'En cours...';
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/contracts/${currentValidateContractId}/validate`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('✓ Contrat validé avec succès !', 'success');
+                    closeValidateModal();
+                    loadDashboard();
+                } else {
+                    const errorMsg = data.message || data.error || 'Erreur inconnue';
+                    if (response.status === 403) {
+                        showToast('🔒 Permission refusée', 'error');
+                    } else {
+                        showToast('✕ ' + errorMsg, 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showToast('✕ Erreur lors de la validation', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('btn-loading');
+                btn.textContent = 'Valider';
+            }
+        }
+
+        async function validateContract(contractId) {
+            openValidateModal(contractId);
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast toast-${type}`;
+            
+            let icon = '✓';
+            if (type === 'error') {
+                if (message.includes('🔒')) icon = '🔒';
+                else if (message.includes('⚠')) icon = '⚠';
+                else icon = '✗';
+            } else if (message.includes('⚠')) {
+                icon = '⚠';
+            }
+            
+            toast.innerHTML = `
+                <span class="toast-icon">${icon}</span>
+                <span>${escapeHtml(message)}</span>
+            `;
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'slideInUp 0.3s ease-out reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        function openRejectModal(contractId) {
+            currentRejectContractId = contractId;
+            document.getElementById('rejectModal').classList.add('active');
+            document.getElementById('rejectMotif').value = '';
+        }
+
+        function closeRejectModal() {
+            document.getElementById('rejectModal').classList.remove('active');
+            currentRejectContractId = null;
+        }
+
+        async function confirmReject() {
+            const motif = document.getElementById('rejectMotif').value.trim();
+            
+            if (!motif) {
+                showToast('⚠ Veuillez indiquer un motif', 'error');
+                return;
+            }
+
+            const btn = document.getElementById('rejectConfirmBtn');
+            btn.disabled = true;
+            btn.classList.add('btn-loading');
+            btn.textContent = 'En cours...';
+
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/contracts/${currentRejectContractId}/reject`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ motif })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showToast('✓ Contrat refusé', 'success');
+                    closeRejectModal();
+                    loadDashboard();
+                } else {
+                    const errorMsg = data.message || data.error || 'Erreur inconnue';
+                    if (response.status === 403) {
+                        showToast('🔒 Permission refusée', 'error');
+                    } else {
+                        showToast('✕ ' + errorMsg, 'error');
+                    }
+                }
+            } catch (error) {
+                console.error('Erreur:', error);
+                showToast('✕ Erreur lors du refus', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.classList.remove('btn-loading');
+                btn.textContent = 'Refuser';
+            }
+        }
+
+        // Event listeners pour filtres
+        document.getElementById('filterCommercial').addEventListener('change', filterAndRenderClients);
+        document.getElementById('filterStatus').addEventListener('change', filterAndRenderClients);
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+            
+            if (date.toDateString() === today.toDateString()) {
+                return 'Aujourd\'hui';
+            } else if (date.toDateString() === yesterday.toDateString()) {
+                return 'Hier';
+            } else {
+                return date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            }
+        }
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR'
+            }).format(amount);
+        }
+
+        // Charger au démarrage
+        loadDashboard();
+    </script>
+</body>
+</html>
+

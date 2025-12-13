@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="MetaLink - Accès Admin">
+    <title>Admin - MetaLink</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/admin-styles.css">
+</head>
+<body class="admin-body">
+    <div style="position: fixed; top: 30px; left: 50%; transform: translateX(-50%); z-index: 1000;">
+        <a href="index.html" style="display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.3); text-decoration: none; transition: all 0.3s ease;" onmouseover="this.style.background='rgba(255, 255, 255, 0.3)'; this.style.transform='translateX(-50%) scale(1.1)'" onmouseout="this.style.background='rgba(255, 255, 255, 0.2)'; this.style.transform='translateX(-50%) scale(1)'">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: rgba(20, 25, 35, 0.9);">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+        </a>
+    </div>
+    <div class="admin-login-container">
+        <div class="admin-login-card">
+            <div style="text-align: center; margin-bottom: var(--admin-spacing-xl);">
+                <div style="width: 64px; height: 64px; border-radius: 16px; background: var(--admin-primary); color: white; display: flex; align-items: center; justify-content: center; font-size: 1.75rem; font-weight: 700; margin: 0 auto var(--admin-spacing-md);">
+                    M
+                </div>
+                <h1 class="admin-login-title">MetaLink Admin</h1>
+                <p class="admin-login-subtitle">Accès réservé aux administrateurs</p>
+            </div>
+            
+            <!-- Étape 1: Login -->
+            <div id="loginStep">
+                <form id="loginForm" class="admin-form">
+                    <div class="admin-form-group">
+                        <label class="admin-form-label" for="adminEmail">Email</label>
+                        <input 
+                            type="text" 
+                            id="adminEmail" 
+                            class="admin-form-input" 
+                            placeholder="nono ou admin@metalink.website" 
+                            required
+                            autocomplete="username"
+                        >
+                    </div>
+                    
+                    <div class="admin-form-group">
+                        <label class="admin-form-label" for="adminPassword">Mot de passe</label>
+                        <input 
+                            type="password" 
+                            id="adminPassword" 
+                            class="admin-form-input" 
+                            placeholder="Votre mot de passe" 
+                            required
+                            autocomplete="current-password"
+                        >
+                    </div>
+                    
+                    <div class="admin-error-message" id="loginError"></div>
+                    
+                    <button type="submit" class="admin-btn admin-btn-primary" style="width: 100%;">
+                        Se connecter
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Étape 2: 2FA -->
+            <div id="twoFactorStep" style="display: none;">
+                <div class="admin-2fa-container">
+                    <h2 style="font-size: 1.25rem; margin-bottom: 1rem;">Vérification en deux étapes</h2>
+                    <p class="admin-2fa-info">
+                        Un code de vérification a été généré. Veuillez le saisir ci-dessous.
+                    </p>
+                    
+                    <div class="admin-2fa-code-display" id="codeDisplay" style="display: none;">
+                        Code: <span id="codeValue"></span>
+                    </div>
+                    
+                    <form id="twoFactorForm" class="admin-form">
+                        <div class="admin-form-group">
+                            <label class="admin-form-label" for="twoFactorCode">Code de vérification</label>
+                            <input 
+                                type="text" 
+                                id="twoFactorCode" 
+                                class="admin-form-input admin-2fa-code-input" 
+                                placeholder="000000" 
+                                maxlength="6"
+                                pattern="[0-9]{6}"
+                                required
+                                autocomplete="off"
+                            >
+                        </div>
+                        
+                        <div class="admin-error-message" id="twoFactorError"></div>
+                        
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="admin-btn" onclick="goBackToLogin()" style="flex: 1;">
+                                Retour
+                            </button>
+                            <button type="submit" class="admin-btn admin-btn-primary" style="flex: 1;">
+                                Valider
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/admin-auth.js"></script>
+    <script src="js/admin-2fa.js"></script>
+    <script>
+        // Vérifier si déjà authentifié
+        if (AdminAuth.isAuthenticated()) {
+            window.location.href = 'panel-metainfo.html';
+        }
+        
+        // Gestion du formulaire de login
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value.trim();
+            const errorElement = document.getElementById('loginError');
+            
+            errorElement.classList.remove('show');
+            errorElement.textContent = '';
+            
+            const result = AdminAuth.login(email, password);
+            
+            if (result.success && result.requires2FA) {
+                // Générer le code 2FA
+                const code = Admin2FA.generateCode();
+                
+                // Afficher l'étape 2FA
+                document.getElementById('loginStep').style.display = 'none';
+                document.getElementById('twoFactorStep').style.display = 'block';
+                
+                // Afficher le code (pour développement)
+                document.getElementById('codeDisplay').style.display = 'block';
+                document.getElementById('codeValue').textContent = code;
+                
+                // Focus sur le champ code
+                setTimeout(() => {
+                    document.getElementById('twoFactorCode').focus();
+                }, 100);
+            } else {
+                errorElement.textContent = result.error || 'Identifiants incorrects';
+                errorElement.classList.add('show');
+            }
+        });
+        
+        // Gestion du formulaire 2FA
+        document.getElementById('twoFactorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const code = document.getElementById('twoFactorCode').value.trim();
+            const errorElement = document.getElementById('twoFactorError');
+            
+            errorElement.classList.remove('show');
+            errorElement.textContent = '';
+            
+            const result = Admin2FA.verifyCode(code);
+            
+            if (result.success) {
+                // Valider la session
+                AdminAuth.validateSession();
+                
+                // Rediriger vers le dashboard
+                window.location.href = 'panel-metainfo.html';
+            } else {
+                errorElement.textContent = result.error || 'Code incorrect';
+                errorElement.classList.add('show');
+                
+                // Réinitialiser le champ
+                document.getElementById('twoFactorCode').value = '';
+                document.getElementById('twoFactorCode').focus();
+            }
+        });
+        
+        // Fonction pour revenir au login
+        function goBackToLogin() {
+            document.getElementById('loginStep').style.display = 'block';
+            document.getElementById('twoFactorStep').style.display = 'none';
+            document.getElementById('twoFactorCode').value = '';
+            document.getElementById('twoFactorError').classList.remove('show');
+            AdminAuth.logout();
+        }
+        
+        // Formatage automatique du code (6 chiffres uniquement)
+        document.getElementById('twoFactorCode').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '').slice(0, 6);
+        });
+    </script>
+</body>
+</html>
+

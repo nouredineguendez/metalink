@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Pro - MetaLink</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f7fa;
+            color: #2d3748;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            margin-bottom: 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            color: #718096;
+            font-size: 0.875rem;
+        }
+
+        /* KPIs */
+        .kpis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .kpi-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .kpi-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #718096;
+            margin-bottom: 0.5rem;
+        }
+
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c;
+        }
+
+        /* Modules */
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-title {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #4299e1;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3182ce;
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .alert {
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert-success {
+            background: #c6f6d5;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
+        }
+
+        .alert-success::before {
+            content: '✓';
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .alert-error {
+            background: #fed7d7;
+            color: #c53030;
+            border: 1px solid #fc8181;
+        }
+
+        .alert-error::before {
+            content: '✗';
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .alert-error.permission::before {
+            content: '🔒';
+        }
+
+        .alert-warning {
+            background: #feebc8;
+            color: #c05621;
+            border: 1px solid #f6ad55;
+        }
+
+        .alert-warning::before {
+            content: '⚠';
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #718096;
+        }
+
+        /* Clients List Section - ÉTAPE 12 UX */
+        .clients-section {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .clients-section h2 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1a202c;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .clients-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.75rem 2.5rem 0.75rem 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .search-box::after {
+            content: '🔍';
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            pointer-events: none;
+            opacity: 0.5;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-advanced {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-advanced select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            background: white;
+            cursor: pointer;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            background: #f7fafc;
+            border-color: #4299e1;
+        }
+
+        .filter-btn.active {
+            background: #4299e1;
+            color: white;
+            border-color: #4299e1;
+        }
+
+        .sort-controls {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .sort-controls select {
+            padding: 0.5rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            font-size: 0.875rem;
+        }
+
+        .clients-table {
+            overflow-x: auto;
+        }
+
+        .clients-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .clients-table thead {
+            background: #f7fafc;
+        }
+
+        .clients-table th {
+            text-align: left;
+            padding: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #4a5568;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .clients-table th.sortable {
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .clients-table th.sortable:hover {
+            background: #edf2f7;
+        }
+
+        .clients-table td {
+            padding: 1rem 0.75rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.875rem;
+        }
+
+        .clients-table tbody tr:hover {
+            background: #f7fafc;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+
+        .badge-lead {
+            background: #bee3f8;
+            color: #2c5282;
+        }
+
+        .badge-rdv {
+            background: #feebc8;
+            color: #c05621;
+        }
+
+        .badge-proposition {
+            background: #faf089;
+            color: #744210;
+        }
+
+        .badge-signe {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+
+        .badge-perdu {
+            background: #e2e8f0;
+            color: #4a5568;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #718096;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.4;
+        }
+
+        .empty-state h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #4a5568;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-state p {
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .empty-state-action {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: #4299e1;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .empty-state-action:hover {
+            background: #3182ce;
+        }
+
+        .pagination {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .pagination-btn {
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #e2e8f0;
+            background: white;
+            border-radius: 6px;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .pagination-btn:hover:not(:disabled) {
+            background: #f7fafc;
+            border-color: #4299e1;
+        }
+
+        .pagination-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-btn.active {
+            background: #4299e1;
+            color: white;
+            border-color: #4299e1;
+        }
+
+        .pagination-info {
+            font-size: 0.875rem;
+            color: #718096;
+            margin: 0 1rem;
+        }
+
+        .demo-hint {
+            position: relative;
+            display: inline-block;
+        }
+
+        .demo-hint::before {
+            content: attr(data-hint);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #4299e1;
+            color: white;
+            padding: 0.5rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            white-space: nowrap;
+            margin-bottom: 0.5rem;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+
+        .demo-hint::after {
+            content: '';
+            position: absolute;
+            bottom: calc(100% - 4px);
+            left: 50%;
+            transform: translateX(-50%);
+            border: 4px solid transparent;
+            border-top-color: #4299e1;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s;
+            z-index: 10;
+        }
+
+        .demo-hint.show::before,
+        .demo-hint.show::after {
+            opacity: 1;
+        }
+
+        .demo-hint.hidden {
+            display: none;
+        }
+
+        .module-card.demo-highlight {
+            border: 2px solid #4299e1;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+        }
+
+        .btn-loading {
+            position: relative;
+            color: transparent !important;
+            pointer-events: none;
+        }
+
+        .btn-loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 16px;
+            height: 16px;
+            border: 2px solid #ffffff;
+            border-top-color: transparent;
+            border-radius: 50%;
+            animation: spin 0.6s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .validation-error {
+            display: none;
+            padding: 0.5rem;
+            margin-top: 0.25rem;
+            background: #fed7d7;
+            color: #c53030;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .validation-error.show {
+            display: block;
+        }
+
+        .form-group.error input,
+        .form-group.error select,
+        .form-group.error textarea {
+            border-color: #f56565;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Espace Pro</h1>
+            <p>Gestion de vos clients, rendez-vous et contrats</p>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpis-grid">
+            <div class="kpi-card">
+                <div class="kpi-label">Leads</div>
+                <div class="kpi-value" id="kpiLeads">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">RDV à venir</div>
+                <div class="kpi-value" id="kpiRdv">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Contrats validés</div>
+                <div class="kpi-value" id="kpiContracts">-</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Commission estimée</div>
+                <div class="kpi-value" id="kpiCommission">-</div>
+            </div>
+        </div>
+
+        <!-- Liste des clients - ÉTAPE 12 UX -->
+        <div class="clients-section">
+            <h2>Mes clients</h2>
+            <div class="clients-controls">
+                <div class="search-box">
+                    <input type="text" id="clientSearch" placeholder="Rechercher par nom, entreprise ou email...">
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" data-filter="all">Tous</button>
+                    <button class="filter-btn" data-filter="lead">Lead</button>
+                    <button class="filter-btn" data-filter="rdv">RDV</button>
+                    <button class="filter-btn" data-filter="proposition">Proposition</button>
+                    <button class="filter-btn" data-filter="signe">Signé</button>
+                    <button class="filter-btn" data-filter="perdu">Perdu</button>
+                </div>
+                <div class="filter-advanced">
+                    <select id="filterSource">
+                        <option value="all">Toutes sources</option>
+                        <option value="form">Formulaire</option>
+                        <option value="commercial">Commercial</option>
+                        <option value="import">Import</option>
+                    </select>
+                    <select id="filterDate">
+                        <option value="all">Toutes dates</option>
+                        <option value="today">Aujourd'hui</option>
+                        <option value="week">Cette semaine</option>
+                        <option value="month">Ce mois</option>
+                    </select>
+                </div>
+                <div class="sort-controls">
+                    <label style="font-size: 0.875rem; color: #718096;">Trier :</label>
+                    <select id="sortBy">
+                        <option value="date_desc">Date (récent)</option>
+                        <option value="date_asc">Date (ancien)</option>
+                        <option value="statut_asc">Statut (A-Z)</option>
+                        <option value="nom_asc">Nom (A-Z)</option>
+                    </select>
+                </div>
+            </div>
+            <div id="clientsList" class="clients-table">
+                <div class="loading">Chargement...</div>
+            </div>
+            <div id="pagination" class="pagination hidden"></div>
+        </div>
+
+        <!-- Modules -->
+        <div class="modules-grid">
+            <!-- Module Ajouter un client -->
+            <div class="module-card demo-highlight" id="moduleClient">
+                <h2 class="module-title">
+                    Ajouter un client
+                    <span class="demo-hint" data-hint="1. Commencez ici" id="hint1"></span>
+                </h2>
+                <div id="clientAlert" class="alert hidden"></div>
+                <form id="clientForm">
+                    <div class="form-group">
+                        <label>Nom *</label>
+                        <input type="text" id="clientNom" required placeholder="Dupont">
+                    </div>
+                    <div class="form-group">
+                        <label>Prénom</label>
+                        <input type="text" id="clientPrenom" placeholder="Jean">
+                    </div>
+                    <div class="form-group">
+                        <label>Email *</label>
+                        <input type="email" id="clientEmail" required placeholder="jean.dupont@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" id="clientTelephone" placeholder="06 12 34 56 78">
+                    </div>
+                    <div class="form-group">
+                        <label>Entreprise</label>
+                        <input type="text" id="clientEntreprise" placeholder="Entreprise SARL">
+                    </div>
+                    <div class="form-group">
+                        <label>Type de projet</label>
+                        <select id="clientTypeProjet">
+                            <option value="">Sélectionner</option>
+                            <option value="creation">Création</option>
+                            <option value="refonte">Refonte</option>
+                            <option value="entretien">Entretien</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Ajouter le client</button>
+                </form>
+            </div>
+
+            <!-- Module Planifier un RDV -->
+            <div class="module-card" id="moduleRdv">
+                <h2 class="module-title">
+                    Planifier un RDV
+                    <span class="demo-hint hidden" data-hint="2. Ensuite, planifiez un rendez-vous" id="hint2"></span>
+                </h2>
+                <div id="rdvAlert" class="alert hidden"></div>
+                <form id="rdvForm">
+                    <div class="form-group">
+                        <label>Client *</label>
+                        <select id="rdvClientId" required>
+                            <option value="">Sélectionner un client</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Type *</label>
+                        <select id="rdvType" required>
+                            <option value="Appel">Appel téléphonique</option>
+                            <option value="Visite">Visite sur site</option>
+                            <option value="Réunion">Réunion</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Date et heure *</label>
+                        <input type="datetime-local" id="rdvDateHeure" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Commentaire</label>
+                        <textarea id="rdvCommentaire" placeholder="Notes sur le rendez-vous..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Planifier le RDV</button>
+                </form>
+            </div>
+
+            <!-- Module Déclarer un contrat -->
+            <div class="module-card" id="moduleContract">
+                <h2 class="module-title">
+                    Déclarer un contrat
+                    <span class="demo-hint hidden" data-hint="3. Enfin, déclarez un contrat" id="hint3"></span>
+                </h2>
+                <div id="contractAlert" class="alert hidden"></div>
+                <form id="contractForm">
+                    <div class="form-group">
+                        <label>Client *</label>
+                        <select id="contractClientId" required>
+                            <option value="">Sélectionner un client</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Montant total (€) *</label>
+                        <input type="number" id="contractMontant" step="0.01" min="0" required placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Mode de paiement</label>
+                        <select id="contractModePaiement">
+                            <option value="">Sélectionner</option>
+                            <option value="Virement">Virement bancaire</option>
+                            <option value="Chèque">Chèque</option>
+                            <option value="Espèces">Espèces</option>
+                            <option value="Autre">Autre</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Lien document (optionnel)</label>
+                        <input type="url" id="contractLienDocument" placeholder="https://exemple.com/devis.pdf">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Déclarer le contrat</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = '/pro/api';
+        let clients = [];
+        let filteredClients = [];
+        let currentFilter = 'all';
+        let currentSort = 'date_desc';
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let demoMode = localStorage.getItem('demoMode') !== 'false';
+        let demoStep = parseInt(localStorage.getItem('demoStep') || '1');
+
+        // Charger les KPIs au démarrage
+        async function loadKPIs() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (!response.ok) {
+                    if (response.status === 401) {
+                        window.location.href = '/pro/login';
+                        return;
+                    }
+                    throw new Error('Erreur de chargement');
+                }
+
+                const data = await response.json();
+                renderKPIs(data.kpis);
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+
+        function renderKPIs(kpis) {
+            document.getElementById('kpiLeads').textContent = kpis.leads || 0;
+            document.getElementById('kpiRdv').textContent = kpis.upcomingAppointments || 0;
+            document.getElementById('kpiContracts').textContent = kpis.validatedContracts || 0;
+            document.getElementById('kpiCommission').textContent = formatCurrency(kpis.estimatedCommission || 0);
+        }
+
+        // Charger les clients pour les selects
+        async function loadClients() {
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/clients`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    clients = data.clients || [];
+                    filteredClients = [...clients];
+                    updateClientSelects();
+                    renderClientsList();
+                }
+            } catch (error) {
+                console.error('Erreur chargement clients:', error);
+            }
+        }
+
+        // ÉTAPE 12 UX : Recherche et filtres améliorés
+        function filterAndSortClients() {
+            let filtered = [...clients];
+
+            // Recherche
+            const searchTerm = document.getElementById('clientSearch').value.toLowerCase().trim();
+            if (searchTerm) {
+                filtered = filtered.filter(c => {
+                    const nom = (c.nom || '').toLowerCase();
+                    const prenom = (c.prenom || '').toLowerCase();
+                    const entreprise = (c.entreprise || '').toLowerCase();
+                    const email = (c.email || '').toLowerCase();
+                    return nom.includes(searchTerm) || prenom.includes(searchTerm) || 
+                           entreprise.includes(searchTerm) || email.includes(searchTerm);
+                });
+            }
+
+            // Filtre statut
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(c => c.statut === currentFilter);
+            }
+
+            // Filtre source
+            const filterSource = document.getElementById('filterSource').value;
+            if (filterSource !== 'all') {
+                filtered = filtered.filter(c => (c.source || 'commercial') === filterSource);
+            }
+
+            // Filtre date
+            const filterDate = document.getElementById('filterDate').value;
+            if (filterDate !== 'all') {
+                const now = new Date();
+                const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+                filtered = filtered.filter(c => {
+                    const clientDate = new Date(c.date_creation || c.created_at);
+                    switch (filterDate) {
+                        case 'today':
+                            return clientDate >= today;
+                        case 'week':
+                            const weekAgo = new Date(today);
+                            weekAgo.setDate(weekAgo.getDate() - 7);
+                            return clientDate >= weekAgo;
+                        case 'month':
+                            const monthAgo = new Date(today);
+                            monthAgo.setMonth(monthAgo.getMonth() - 1);
+                            return clientDate >= monthAgo;
+                        default:
+                            return true;
+                    }
+                });
+            }
+
+            // Tri
+            filtered.sort((a, b) => {
+                switch (currentSort) {
+                    case 'date_desc':
+                        return new Date(b.date_creation || b.created_at) - new Date(a.date_creation || a.created_at);
+                    case 'date_asc':
+                        return new Date(a.date_creation || a.created_at) - new Date(b.date_creation || b.created_at);
+                    case 'statut_asc':
+                        return (a.statut || '').localeCompare(b.statut || '');
+                    case 'nom_asc':
+                        const nomA = `${a.prenom || ''} ${a.nom || ''}`.trim() || a.entreprise || '';
+                        const nomB = `${b.prenom || ''} ${b.nom || ''}`.trim() || b.entreprise || '';
+                        return nomA.localeCompare(nomB);
+                    default:
+                        return 0;
+                }
+            });
+
+            filteredClients = filtered;
+            currentPage = 1;
+            renderClientsList();
+        }
+
+        // ÉTAPE 12 UX : Rendu liste clients avec pagination
+        function renderClientsList() {
+            const container = document.getElementById('clientsList');
+            const pagination = document.getElementById('pagination');
+
+            if (filteredClients.length === 0) {
+                const hasSearch = document.getElementById('clientSearch').value || currentFilter !== 'all';
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">${hasSearch ? '🔍' : '👥'}</div>
+                        <h3>${hasSearch ? 'Aucun résultat' : 'Aucun client'}</h3>
+                        <p>${hasSearch 
+                            ? 'Aucun client ne correspond à vos critères. Essayez de modifier vos filtres.' 
+                            : 'Commencez par ajouter votre premier client ci-dessous.'}</p>
+                        ${!hasSearch ? '<a href="#moduleClient" class="empty-state-action" onclick="document.getElementById(\'moduleClient\').scrollIntoView({behavior: \'smooth\'})">Ajouter un client</a>' : ''}
+                    </div>
+                `;
+                pagination.classList.add('hidden');
+                return;
+            }
+
+            // Pagination
+            const totalPages = Math.ceil(filteredClients.length / itemsPerPage);
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageClients = filteredClients.slice(start, end);
+
+            // Rendu tableau
+            const html = `
+                <table>
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="nom">Client</th>
+                            <th>Entreprise</th>
+                            <th>Email</th>
+                            <th class="sortable" data-sort="statut">Statut</th>
+                            <th class="sortable" data-sort="date">Date création</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${pageClients.map(c => {
+                            const nomComplet = `${c.prenom || ''} ${c.nom || ''}`.trim() || c.entreprise || 'N/A';
+                            const statutBadge = getStatusBadge(c.statut);
+                            const dateCreation = formatDate(c.date_creation || c.created_at);
+                            return `
+                                <tr>
+                                    <td><strong>${escapeHtml(nomComplet)}</strong></td>
+                                    <td>${escapeHtml(c.entreprise || '-')}</td>
+                                    <td>${escapeHtml(c.email || '-')}</td>
+                                    <td>${statutBadge}</td>
+                                    <td>${dateCreation}</td>
+                                    <td>
+                                        <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.75rem;" 
+                                                onclick="viewClientTimeline('${c.id}')">Timeline</button>
+                                    </td>
+                                </tr>
+                            `;
+                        }).join('')}
+                    </tbody>
+                </table>
+            `;
+            container.innerHTML = html;
+
+            // Pagination
+            if (totalPages > 1) {
+                let paginationHtml = '';
+                if (currentPage > 1) {
+                    paginationHtml += `<button class="pagination-btn" onclick="changePage(${currentPage - 1})">‹ Précédent</button>`;
+                }
+                paginationHtml += `<span class="pagination-info">Page ${currentPage} sur ${totalPages} (${filteredClients.length} client${filteredClients.length > 1 ? 's' : ''})</span>`;
+                if (currentPage < totalPages) {
+                    paginationHtml += `<button class="pagination-btn" onclick="changePage(${currentPage + 1})">Suivant ›</button>`;
+                }
+                pagination.innerHTML = paginationHtml;
+                pagination.classList.remove('hidden');
+            } else {
+                pagination.classList.add('hidden');
+            }
+        }
+
+        function getStatusBadge(statut) {
+            const badges = {
+                'lead': '<span class="badge badge-lead">Lead</span>',
+                'rdv': '<span class="badge badge-rdv">RDV</span>',
+                'proposition': '<span class="badge badge-proposition">Proposition</span>',
+                'signe': '<span class="badge badge-signe">Signé</span>',
+                'perdu': '<span class="badge badge-perdu">Perdu</span>'
+            };
+            return badges[statut] || `<span class="badge badge-lead">${escapeHtml(statut || 'N/A')}</span>`;
+        }
+
+        function changePage(page) {
+            currentPage = page;
+            renderClientsList();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function viewClientTimeline(clientId) {
+            window.location.href = `/pro/clients/${clientId}/timeline`;
+        }
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            const today = new Date();
+            const yesterday = new Date(today);
+            yesterday.setDate(yesterday.getDate() - 1);
+            
+            if (date.toDateString() === today.toDateString()) {
+                return 'Aujourd\'hui';
+            } else if (date.toDateString() === yesterday.toDateString()) {
+                return 'Hier';
+            } else {
+                return date.toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            }
+        }
+
+        function updateClientSelects() {
+            const selects = ['rdvClientId', 'contractClientId'];
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Sélectionner un client</option>';
+                clients.forEach(client => {
+                    const option = document.createElement('option');
+                    option.value = client.id;
+                    option.textContent = `${client.prenom || ''} ${client.nom || ''}`.trim() || client.entreprise || client.email;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Validation UX avant envoi
+        function validateClientForm() {
+            const nom = document.getElementById('clientNom').value.trim();
+            const email = document.getElementById('clientEmail').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            // Réinitialiser erreurs
+            document.querySelectorAll('#clientForm .validation-error').forEach(e => {
+                e.classList.remove('show');
+                e.parentElement.classList.remove('error');
+            });
+
+            let isValid = true;
+
+            if (!nom) {
+                showFieldError('clientNom', 'Le nom est obligatoire');
+                isValid = false;
+            }
+
+            if (!email) {
+                showFieldError('clientEmail', 'L\'email est obligatoire');
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                showFieldError('clientEmail', 'Format d\'email invalide');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        function showFieldError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const formGroup = field.closest('.form-group');
+            formGroup.classList.add('error');
+            
+            let errorDiv = formGroup.querySelector('.validation-error');
+            if (!errorDiv) {
+                errorDiv = document.createElement('div');
+                errorDiv.className = 'validation-error';
+                formGroup.appendChild(errorDiv);
+            }
+            errorDiv.textContent = message;
+            errorDiv.classList.add('show');
+        }
+
+        // Formulaire Ajouter un client
+        document.getElementById('clientForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('clientAlert');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Validation UX
+            if (!validateClientForm()) {
+                return;
+            }
+
+            // Désactiver bouton et afficher loading
+            submitBtn.disabled = true;
+            submitBtn.classList.add('btn-loading');
+            submitBtn.textContent = 'En cours...';
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/clients`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        nom: document.getElementById('clientNom').value.trim(),
+                        prenom: document.getElementById('clientPrenom').value.trim(),
+                        email: document.getElementById('clientEmail').value.trim(),
+                        telephone: document.getElementById('clientTelephone').value.trim(),
+                        entreprise: document.getElementById('clientEntreprise').value.trim(),
+                        type_projet: document.getElementById('clientTypeProjet').value
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert.className = 'alert alert-success';
+                    alert.textContent = '✓ Client ajouté avec succès !';
+                    alert.classList.remove('hidden');
+                    document.getElementById('clientForm').reset();
+                    document.querySelectorAll('#clientForm .validation-error').forEach(e => {
+                        e.classList.remove('show');
+                        e.parentElement.classList.remove('error');
+                    });
+                    loadClients();
+                    loadKPIs();
+                    setTimeout(() => alert.classList.add('hidden'), 4000);
+                    
+                    // Parcours guidé : passer à l'étape 2
+                    if (demoMode && demoStep === 1) {
+                        demoStep = 2;
+                        localStorage.setItem('demoStep', '2');
+                        updateDemoHints();
+                    }
+                } else {
+                    const errorMsg = data.message || data.error || 'Erreur lors de l\'ajout';
+                    if (response.status === 403) {
+                        throw new Error('🔒 Permission refusée');
+                    } else {
+                        throw new Error('✕ ' + errorMsg);
+                    }
+                }
+            } catch (error) {
+                if (error.message?.includes('Permission') || error.message?.includes('🔒')) {
+                    alert.className = 'alert alert-error permission';
+                    alert.textContent = error.message || '🔒 Permission refusée';
+                } else {
+                    alert.className = 'alert alert-error';
+                    alert.textContent = error.message || '✕ Erreur lors de l\'ajout du client';
+                }
+                alert.classList.remove('hidden');
+                setTimeout(() => alert.classList.add('hidden'), 5000);
+            } finally {
+                // Réactiver bouton
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.textContent = 'Ajouter le client';
+            }
+        });
+
+        // Validation RDV
+        function validateRdvForm() {
+            const clientId = document.getElementById('rdvClientId').value;
+            const dateHeure = document.getElementById('rdvDateHeure').value;
+            
+            document.querySelectorAll('#rdvForm .validation-error').forEach(e => {
+                e.classList.remove('show');
+                e.parentElement.classList.remove('error');
+            });
+
+            let isValid = true;
+
+            if (!clientId) {
+                showFieldError('rdvClientId', 'Veuillez sélectionner un client');
+                isValid = false;
+            }
+
+            if (!dateHeure) {
+                showFieldError('rdvDateHeure', 'Veuillez sélectionner une date et heure');
+                isValid = false;
+            } else {
+                const selectedDate = new Date(dateHeure);
+                const now = new Date();
+                if (selectedDate < now) {
+                    showFieldError('rdvDateHeure', 'La date ne peut pas être dans le passé');
+                    isValid = false;
+                }
+            }
+
+            return isValid;
+        }
+
+        // Formulaire Planifier un RDV
+        document.getElementById('rdvForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('rdvAlert');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Validation UX
+            if (!validateRdvForm()) {
+                return;
+            }
+
+            // Désactiver bouton
+            submitBtn.disabled = true;
+            submitBtn.classList.add('btn-loading');
+            submitBtn.textContent = 'En cours...';
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const dateHeure = document.getElementById('rdvDateHeure').value;
+                const dateHeureISO = new Date(dateHeure).toISOString();
+                
+                const response = await fetch(`${API_BASE}/appointments`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        client_id: document.getElementById('rdvClientId').value,
+                        type: document.getElementById('rdvType').value,
+                        date_heure: dateHeureISO,
+                        commentaire: document.getElementById('rdvCommentaire').value.trim()
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert.className = 'alert alert-success';
+                    alert.textContent = '✓ RDV planifié avec succès !';
+                    alert.classList.remove('hidden');
+                    document.getElementById('rdvForm').reset();
+                    document.querySelectorAll('#rdvForm .validation-error').forEach(e => {
+                        e.classList.remove('show');
+                        e.parentElement.classList.remove('error');
+                    });
+                    loadKPIs();
+                    setTimeout(() => alert.classList.add('hidden'), 3000);
+                    
+                    // Parcours guidé : passer à l'étape 3
+                    if (demoMode && demoStep === 2) {
+                        demoStep = 3;
+                        localStorage.setItem('demoStep', '3');
+                        updateDemoHints();
+                    }
+                } else {
+                    const errorMsg = data.message || data.error || 'Erreur lors de la planification';
+                    if (response.status === 403) {
+                        throw new Error('🔒 Permission refusée');
+                    } else {
+                        throw new Error('✕ ' + errorMsg);
+                    }
+                }
+            } catch (error) {
+                if (error.message?.includes('Permission') || error.message?.includes('🔒')) {
+                    alert.className = 'alert alert-error permission';
+                    alert.textContent = error.message || '🔒 Permission refusée';
+                } else {
+                    alert.className = 'alert alert-error';
+                    alert.textContent = error.message || '✕ Erreur lors de la planification du RDV';
+                }
+                alert.classList.remove('hidden');
+                setTimeout(() => alert.classList.add('hidden'), 5000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.textContent = 'Planifier le RDV';
+            }
+        });
+
+        // Validation contrat
+        function validateContractForm() {
+            const clientId = document.getElementById('contractClientId').value;
+            const montant = parseFloat(document.getElementById('contractMontant').value);
+            
+            document.querySelectorAll('#contractForm .validation-error').forEach(e => {
+                e.classList.remove('show');
+                e.parentElement.classList.remove('error');
+            });
+
+            let isValid = true;
+
+            if (!clientId) {
+                showFieldError('contractClientId', 'Veuillez sélectionner un client');
+                isValid = false;
+            }
+
+            if (!montant || isNaN(montant)) {
+                showFieldError('contractMontant', 'Le montant est obligatoire');
+                isValid = false;
+            } else if (montant <= 0) {
+                showFieldError('contractMontant', 'Le montant doit être supérieur à 0');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Formulaire Déclarer un contrat
+        document.getElementById('contractForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const alert = document.getElementById('contractAlert');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            
+            // Validation UX
+            if (!validateContractForm()) {
+                return;
+            }
+
+            // Désactiver bouton
+            submitBtn.disabled = true;
+            submitBtn.classList.add('btn-loading');
+            submitBtn.textContent = 'En cours...';
+            
+            try {
+                const token = localStorage.getItem('auth_token');
+                const response = await fetch(`${API_BASE}/contracts`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        client_id: document.getElementById('contractClientId').value,
+                        montant_total: parseFloat(document.getElementById('contractMontant').value),
+                        mode_paiement: document.getElementById('contractModePaiement').value,
+                        lien_document: document.getElementById('contractLienDocument').value.trim()
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    alert.className = 'alert alert-success';
+                    alert.textContent = '✓ Contrat déclaré avec succès ! En attente de validation admin.';
+                    alert.classList.remove('hidden');
+                    document.getElementById('contractForm').reset();
+                    document.querySelectorAll('#contractForm .validation-error').forEach(e => {
+                        e.classList.remove('show');
+                        e.parentElement.classList.remove('error');
+                    });
+                    loadKPIs();
+                    setTimeout(() => alert.classList.add('hidden'), 4000);
+                    
+                    // Parcours guidé : terminer
+                    if (demoMode && demoStep === 3) {
+                        demoStep = 4;
+                        localStorage.setItem('demoStep', '4');
+                        localStorage.setItem('demoMode', 'false');
+                        updateDemoHints();
+                    }
+                } else {
+                    const errorMsg = data.message || data.error || 'Erreur lors de la déclaration';
+                    if (response.status === 403) {
+                        throw new Error('🔒 Permission refusée');
+                    } else {
+                        throw new Error('✕ ' + errorMsg);
+                    }
+                }
+            } catch (error) {
+                if (error.message?.includes('Permission') || error.message?.includes('🔒')) {
+                    alert.className = 'alert alert-error permission';
+                    alert.textContent = error.message || '🔒 Permission refusée';
+                } else {
+                    alert.className = 'alert alert-error';
+                    alert.textContent = error.message || '✕ Erreur lors de la déclaration du contrat';
+                }
+                alert.classList.remove('hidden');
+                setTimeout(() => alert.classList.add('hidden'), 5000);
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('btn-loading');
+                submitBtn.textContent = 'Déclarer le contrat';
+            }
+        });
+
+        function formatCurrency(amount) {
+            return new Intl.NumberFormat('fr-FR', {
+                style: 'currency',
+                currency: 'EUR'
+            }).format(amount);
+        }
+
+        // ÉTAPE 12 UX : Event listeners améliorés
+        document.getElementById('clientSearch').addEventListener('input', filterAndSortClients);
+        document.getElementById('sortBy').addEventListener('change', (e) => {
+            currentSort = e.target.value;
+            filterAndSortClients();
+        });
+        document.getElementById('filterSource').addEventListener('change', filterAndSortClients);
+        document.getElementById('filterDate').addEventListener('change', filterAndSortClients);
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                currentFilter = e.target.dataset.filter;
+                filterAndSortClients();
+            });
+        });
+
+        // Parcours guidé démo
+        function updateDemoHints() {
+            if (!demoMode) {
+                document.querySelectorAll('.demo-hint').forEach(h => h.classList.add('hidden'));
+                document.querySelectorAll('.demo-highlight').forEach(c => c.classList.remove('demo-highlight'));
+                return;
+            }
+
+            // Masquer toutes les hints
+            document.querySelectorAll('.demo-hint').forEach(h => {
+                h.classList.remove('show', 'hidden');
+                h.classList.add('hidden');
+            });
+            document.querySelectorAll('.demo-highlight').forEach(c => c.classList.remove('demo-highlight'));
+
+            // Afficher la hint active
+            if (demoStep === 1) {
+                document.getElementById('hint1').classList.remove('hidden');
+                document.getElementById('hint1').classList.add('show');
+                document.getElementById('moduleClient').classList.add('demo-highlight');
+            } else if (demoStep === 2) {
+                document.getElementById('hint2').classList.remove('hidden');
+                document.getElementById('hint2').classList.add('show');
+                document.getElementById('moduleRdv').classList.add('demo-highlight');
+            } else if (demoStep === 3) {
+                document.getElementById('hint3').classList.remove('hidden');
+                document.getElementById('hint3').classList.add('show');
+                document.getElementById('moduleContract').classList.add('demo-highlight');
+            }
+        }
+
+        // Initialisation
+        loadKPIs();
+        loadClients();
+        updateDemoHints();
+    </script>
+</body>
+</html>
+
